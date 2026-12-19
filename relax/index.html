@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#f6f3ee">
+<title>解压小站 · 摸鱼放松</title>
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#ffffff; --ink:#3d3a35; --sub:#8a857c;
+    --line:#ebe5da; --accent:#c98b6b; --accent2:#7fa89b;
+    --shadow:0 8px 30px rgba(90,75,55,.08);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#fbf7f0,var(--bg));
+    color:var(--ink); min-height:100%; display:flex; flex-direction:column;
+    user-select:none; -webkit-user-select:none;
+  }
+  header{padding:22px 20px 8px;text-align:center}
+  header h1{font-size:20px;margin:0;font-weight:600;letter-spacing:1px}
+  header p{font-size:12px;color:var(--sub);margin:6px 0 0}
+
+  .tabs{display:flex;gap:6px;padding:14px 16px 6px;max-width:520px;width:100%;margin:0 auto}
+  .tab{
+    flex:1;text-align:center;padding:10px 4px;font-size:13px;border-radius:14px;
+    background:var(--card);border:1px solid var(--line);color:var(--sub);
+    cursor:pointer;transition:.2s;box-shadow:0 2px 8px rgba(90,75,55,.04);
+  }
+  .tab.on{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 6px 18px rgba(201,139,107,.35)}
+
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 16px 26px}
+  .panel{display:none;width:100%;max-width:520px;animation:fade .35s ease}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+  .hint{font-size:13px;color:var(--sub);text-align:center;margin:0 0 18px;line-height:1.6}
+  .counter{text-align:center;font-size:13px;color:var(--sub);margin-top:16px}
+  .counter b{color:var(--accent);font-size:17px;font-variant-numeric:tabular-nums}
+
+  /* 泡泡纸 */
+  .bubble-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+  .bubble{
+    aspect-ratio:1;border-radius:50%;cursor:pointer;position:relative;
+    background:linear-gradient(145deg,#fdfbf8,#ece5da);
+    box-shadow:inset 2px 3px 6px rgba(255,255,255,.9), inset -2px -3px 6px rgba(150,130,100,.18), 0 2px 4px rgba(120,100,75,.12);
+    transition:transform .08s;
+  }
+  .bubble::after{content:"";position:absolute;top:22%;left:24%;width:26%;height:20%;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(1px)}
+  .bubble:active{transform:scale(.9)}
+  .bubble.popped{background:transparent;box-shadow:inset 0 0 0 1px var(--line);transform:scale(1)}
+  .bubble.popped::after{display:none}
+
+  /* 木鱼 */
+  .fish-wrap{text-align:center;padding:6px 0}
+  .fish{
+    width:180px;height:180px;margin:0 auto;border-radius:50%;cursor:pointer;position:relative;
+    background:radial-gradient(circle at 35% 30%,#b9835f,#8a5b3d 60%,#6d442c);
+    box-shadow:inset -8px -10px 20px rgba(60,35,20,.45), 0 14px 28px rgba(90,60,40,.28);
+    transition:transform .08s;
+  }
+  .fish::before{content:"";position:absolute;top:34%;left:50%;transform:translateX(-50%);width:56%;height:16%;border-radius:50%;background:rgba(40,22,12,.55);box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
+  .fish:active{transform:scale(.94)}
+  .fish.hit{animation:knock .18s ease}
+  @keyframes knock{50%{transform:scale(.9) translateY(4px)}}
+  .merit{font-size:15px;color:var(--sub);margin-top:24px}
+  .merit b{font-size:30px;color:var(--accent);display:block;margin-top:4px}
+
+  /* 呼吸 */
+  .breath-stage{height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+  .ring{
+    width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#bfe3d8,#7fa89b);
+    box-shadow:0 0 0 12px rgba(127,168,155,.14),0 14px 34px rgba(127,168,155,.3);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:600;
+    transition:transform 4s linear;
+  }
+  .breath-label{font-size:17px;color:var(--sub);height:24px}
+  .breath-sub{font-size:12px;color:var(--sub);opacity:.7}
+
+  /* 压力球 */
+  .squish-stage{height:300px;display:flex;align-items:center;justify-content:center}
+  .ball{
+    width:170px;height:170px;border-radius:48% 52% 55% 45%/50% 48% 52% 50%;
+    background:radial-gradient(circle at 35% 30%,#f7c9c2,#e79a90 60%,#cf7d74);
+    box-shadow:inset -10px -12px 24px rgba(150,70,60,.35),0 18px 34px rgba(190,110,100,.28);
+    cursor:grab;transition:transform .12s cubic-bezier(.2,.8,.3,1),border-radius .12s;
+    touch-action:none;
+  }
+  .ball.squeezed{transform:scale(1.12,.82);border-radius:52% 48% 45% 55%/45% 55% 48% 52%}
+
+  footer{text-align:center;padding:0 16px 22px;font-size:11px;color:#b3ada3}
+  .sound-btn{
+    position:fixed;right:16px;top:16px;width:38px;height:38px;border-radius:50%;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+    font-size:17px;cursor:pointer;z-index:10;
+  }
+</style>
+</head>
+<body>
+<button class="sound-btn" id="soundBtn" title="音效开关">🔊</button>
+<header>
+  <h1>解压小站</h1>
+  <p>摸鱼一会儿，给大脑放个假</p>
+</header>
+
+<div class="tabs">
+  <div class="tab on" data-i="0">🫧 泡泡纸</div>
+  <div class="tab" data-i="1">🪵 木鱼</div>
+  <div class="tab" data-i="2">🌬 呼吸</div>
+  <div class="tab" data-i="3">🫠 捏捏</div>
+</div>
+
+<main>
+  <!-- 泡泡纸 -->
+  <section class="panel on" data-i="0">
+    <div class="card">
+      <p class="hint">把泡泡一个个戳破，享受那一声声"啵"</p>
+      <div class="bubble-grid" id="grid"></div>
+      <div class="counter">已戳破 <b id="popCount">0</b> 个 · <span id="reset" style="color:var(--accent2);cursor:pointer">重新铺一张</span></div>
+    </div>
+  </section>
+
+  <!-- 木鱼 -->
+  <section class="panel" data-i="1">
+    <div class="card">
+      <p class="hint">敲一敲，烦恼少一点 · 功德 +1</p>
+      <div class="fish-wrap">
+        <div class="fish" id="fish"></div>
+        <div class="merit">功德<b id="merit">0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 呼吸 -->
+  <section class="panel" data-i="2">
+    <div class="card">
+      <p class="hint">跟着圆圈节奏：吸气 4 秒 → 屏住 4 秒 → 呼气 6 秒</p>
+      <div class="breath-stage">
+        <div class="ring" id="ring">吸</div>
+        <div class="breath-label" id="breathLabel">准备好了吗？</div>
+        <div class="breath-sub" id="breathSub">点击圆圈开始 / 暂停</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 捏捏 -->
+  <section class="panel" data-i="3">
+    <div class="card">
+      <p class="hint">长按使劲捏，松手看它弹回来</p>
+      <div class="squish-stage">
+        <div class="ball" id="ball"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>解压小站 · 免费开源 · 摸鱼快乐</footer>
+
+<script>
+/* ---------- 音效（Web Audio 合成，无外部依赖） ---------- */
+let audioCtx=null, soundOn=true;
+function ctx(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
+function tone(freq,dur,type='sine',vol=.2,slide=0){
+  if(!soundOn) return;
+  try{
+    const c=ctx(), o=c.createOscillator(), g=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(freq,c.currentTime);
+    if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(40,freq+slide),c.currentTime+dur);
+    g.gain.setValueAtTime(vol,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+dur);
+  }catch(e){}
+}
+function popSound(){ tone(560,.07,'sine',.25,-380); }
+function knockSound(){ tone(180,.16,'triangle',.4,-90); tone(90,.22,'sine',.25); }
+document.getElementById('soundBtn').onclick=function(){
+  soundOn=!soundOn; this.textContent=soundOn?'🔊':'🔇';
+  if(soundOn) tone(660,.08,'sine',.15);
+};
+
+/* ---------- 标签切换 ---------- */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    document.querySelector('.panel[data-i="'+t.dataset.i+'"]').classList.add('on');
+  };
+});
+
+/* ---------- 1. 泡泡纸 ---------- */
+const grid=document.getElementById('grid'), popCount=document.getElementById('popCount');
+let popped=0;
+function buildGrid(){
+  grid.innerHTML=''; popped=0; popCount.textContent='0';
+  for(let i=0;i<42;i++){
+    const b=document.createElement('div'); b.className='bubble';
+    b.onclick=()=>{
+      if(b.classList.contains('popped')) return;
+      b.classList.add('popped'); popSound();
+      popCount.textContent=++popped;
+    };
+    grid.appendChild(b);
+  }
+}
+buildGrid();
+document.getElementById('reset').onclick=buildGrid;
+
+/* ---------- 2. 木鱼 ---------- */
+const fish=document.getElementById('fish'), merit=document.getElementById('merit');
+let meritNum=+(localStorage.getItem('merit')||0); merit.textContent=meritNum;
+fish.onclick=()=>{
+  meritNum++; merit.textContent=meritNum;
+  localStorage.setItem('merit',meritNum);
+  knockSound();
+  fish.classList.remove('hit'); void fish.offsetWidth; fish.classList.add('hit');
+};
+
+/* ---------- 3. 呼吸引导 ---------- */
+const ring=document.getElementById('ring'), bLabel=document.getElementById('breathLabel'), bSub=document.getElementById('breathSub');
+let breathTimer=null, breathRunning=false;
+const phases=[{t:'吸',s:'吸气…',d:4000,scale:1.45},{t:'屏',s:'屏住…',d:4000,scale:1.45},{t:'呼',s:'呼气…',d:6000,scale:1}];
+let pi=0;
+function runPhase(){
+  const p=phases[pi];
+  ring.textContent=p.t; bLabel.textContent=p.s;
+  ring.style.transition='transform '+p.d+'ms linear';
+  ring.style.transform='scale('+p.scale+')';
+  breathTimer=setTimeout(()=>{ pi=(pi+1)%phases.length; runPhase(); },p.d);
+}
+ring.onclick=()=>{
+  if(breathRunning){
+    clearTimeout(breathTimer); breathRunning=false;
+    bLabel.textContent='已暂停'; bSub.textContent='点击圆圈继续';
+    ring.style.transition='transform .6s ease'; ring.style.transform='scale(1)';
+  }else{
+    breathRunning=true; bSub.textContent='点击圆圈暂停'; runPhase();
+  }
+};
+
+/* ---------- 4. 捏捏球 ---------- */
+const ball=document.getElementById('ball');
+function squeeze(){ ball.classList.add('squeezed'); tone(220,.12,'sine',.12,60); }
+function release(){ ball.classList.remove('squeezed'); }
+['mousedown','touchstart'].forEach(e=>ball.addEventListener(e,squeeze));
+['mouseup','mouseleave','touchend','touchcancel'].forEach(e=>ball.addEventListener(e,release));
+</script>
+</body>
+</html>
