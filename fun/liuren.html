@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#171310">
-<meta name="description" content="小六壬掐指起课，阳历自动转农历，诸葛马前课三才合论解读。">
+<meta name="description" content="道门掐指断吉凶——小六壬正统术，诸葛马前课，阳历自动转农历，三才五行解读成败好坏。">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="道系中登">
-<title>小六壬 · 掐指一算</title>
+<title>道门掐指 · 吉凶断</title>
 <style>
   :root{
     --bg:#f3ede1;--bg2:#faf6ed;--card:#fffdf8;--ink:#3b342a;--sub:#8d8272;
@@ -30,6 +30,12 @@
 
   .box{max-width:540px;margin:0 auto;padding:0 16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 26px rgba(120,95,55,.07);margin-top:14px}
+  /* 正统源流介绍 */
+  .cred-card{background:linear-gradient(135deg,#fbf6ec,#f3e8d2);border-color:var(--gold2)}
+  .cred-title{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:1px;margin-bottom:10px}
+  .cred-text{font-size:12px;line-height:1.9;color:var(--ink2);margin:0 0 8px;text-align:justify}
+  .cred-text b{color:var(--gold)}
+  .cred-seal{text-align:center;font-family:"STKaiti","KaiTi",serif;font-size:15px;color:var(--gold);letter-spacing:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--gold2)}
 
   .field{margin-bottom:12px}
   .field label{display:block;font-size:12px;color:var(--sub);margin:0 0 6px 2px}
@@ -128,9 +134,22 @@
 </head>
 <body>
 <header>
-  <h1>小六壬 · 掐指一算</h1>
-  <p>诸葛马前课 · 道法自然 · 心诚则灵</p>
+  <h1>道门掐指 · 吉凶断</h1>
+  <p>诸葛马前课 · 李淳风六壬时课 · 正统道门测算之术</p>
 </header>
+
+<div class="box">
+  <div class="card cred-card">
+    <div class="cred-title">◆ 源流正统 · 有据可考</div>
+    <p class="cred-text">
+      <b>小六壬</b>，又称「诸葛马前课」「李淳风六壬时课」，相传出自汉丞相诸葛亮，为行军途中掐指速断之术；唐李淳风整理成文，明代《玉匣记》收录，是<b>道门正统占法</b>之一，与「大六壬」同源，属六壬体系中最简实用的分支。
+    </p>
+    <p class="cred-text">
+      其术以农历月、日、时三数落宫，合<b>天、地、人三才</b>，参<b>五行生克</b>，断一事之成败、吉凶、迟速。六宫——大安、留连、速喜、赤口、小吉、空亡，环环相扣，自有章法，非江湖旁门可比。
+    </p>
+    <div class="cred-seal">道法自然 · 心诚则灵</div>
+  </div>
+</div>
 
 <div class="box">
   <div class="card">
@@ -143,7 +162,7 @@
       <div class="field"><label>所问之事（写得越具体，解读越准）</label><input id="question" placeholder="如：这个月去谈合作能成吗？" value="这个月去谈合作能顺利吗"></div>
       <div class="row">
         <div class="field"><label>阳历日期</label><input id="sdate" type="date"></div>
-        <div class="field"><label>时辰（几点）</label><input id="stime" type="time" value="09:30"></div>
+        <div class="field"><label>时辰（几点）</label><input id="stime" type="time"></div>
       </div>
       <div class="lunar-hint" id="lunarHint">选择日期后，系统自动换算为农历与对应时辰</div>
     </div>
@@ -158,7 +177,7 @@
       </div>
     </div>
 
-    <button class="calc-btn" id="calcBtn">请道长掐指一算</button>
+    <button class="calc-btn" id="calcBtn">起课 · 掐指断吉凶</button>
   </div>
 
   <div class="card">
@@ -353,7 +372,11 @@ function solarToLunar(y,m,d){
 function hourToShichen(h){return Math.floor((h+1)/2)%12}
 
 const $=id=>document.getElementById(id);
-(function initDate(){const t=new Date(),p=n=>String(n).padStart(2,'0');$('sdate').value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())})();
+(function initDate(){
+  const t=new Date(),p=n=>String(n).padStart(2,'0');
+  $('sdate').value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());
+  $('stime').value=p(t.getHours())+':'+p(t.getMinutes());
+})();
 function updateLunarHint(){
   const v=$('sdate').value;if(!v){$('lunarHint').textContent='请选择阳历日期';return null}
   const [y,m,d]=v.split('-').map(Number);
@@ -422,7 +445,7 @@ $('calcBtn').onclick=async()=>{
   const idx=calc(m,d,h);
   const mi=(m-1)%6, di=(m+d-2)%6, hi=idx;
   const cat=detectCat(q);
-  const btn=$('calcBtn');btn.disabled=true;btn.textContent='道长掐指中…';
+  const btn=$('calcBtn');btn.disabled=true;btn.textContent='起课中 · 掐指推演…';
   $('result').classList.remove('on');
   restHand();
   await sleep(600);
@@ -435,7 +458,7 @@ $('calcBtn').onclick=async()=>{
   restHand();await sleep(800);
   pressGong(idx,'落宫');
   $('stepLabel').textContent='✦ 落宫 · '+GONG[idx].name+' ✦';
-  btn.disabled=false;btn.textContent='请道长再算一卦';
+  btn.disabled=false;btn.textContent='再起一课 · 另断吉凶';
 
   const g=GONG[idx];
   $('gongName').textContent=g.name;

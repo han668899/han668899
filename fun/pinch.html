@@ -162,7 +162,7 @@
 </header>
 
 <div class="namebar">
-  <input id="nameInput" maxlength="10" placeholder="输入小人名字（职场/生活都行）" value="坏领导">
+  <input id="nameInput" maxlength="10" placeholder="输入小人名字（职场/生活都行）" value="小人">
   <button id="setName">确定</button>
 </div>
 
@@ -202,7 +202,7 @@
       </g>
     </svg>
     <div class="decal" id="decal"></div>
-    <div class="vname" id="vname">坏领导</div>
+    <div class="vname" id="vname">小人</div>
   </div>
 
   <div class="holes" id="holes" style="display:none">
@@ -221,7 +221,14 @@
 </main>
 
 <script>
-let merit=0,money=0,hits=0,combo=0,comboTimer=null,mode=0,name='坏领导',soundOn=true;
+let merit=0,money=0,hits=0,combo=0,comboTimer=null,mode=0,name='小人',soundOn=true;
+/* 分数按用户本地持久化：初次进入全为 0，之后各自累积 */
+try{
+  const st=JSON.parse(localStorage.getItem('dds_stats')||'{}');
+  merit=+st.merit||0;money=+st.money||0;hits=+st.hits||0;
+  if(st.name)name=st.name;
+}catch(e){}
+function saveStats(){try{localStorage.setItem('dds_stats',JSON.stringify({merit,money,hits,name}))}catch(e){}}
 const $=id=>document.getElementById(id);
 const stage=$('stage'),villain=$('villain'),holes=$('holes'),decal=$('decal'),bloodFloor=$('bloodFloor');
 const MAX_DECALS=40,MAX_PUDDLES=18;
@@ -242,6 +249,7 @@ function sfx(type){
 }
 try{soundOn=localStorage.getItem('dds_sound')!=='0'}catch(e){}
 $('soundBtn').textContent=soundOn?'🔊':'🔇';
+renderStats();
 $('soundBtn').onclick=function(){soundOn=!soundOn;this.textContent=soundOn?'🔊':'🔇';try{localStorage.setItem('dds_sound',soundOn?'1':'0')}catch(e){}};
 
 /* ===== 特效 ===== */
@@ -254,7 +262,8 @@ function bumpCombo(){
   if(combo>0&&combo%10===0){sfx('coin');el.textContent='🔥 暴击 ×'+combo+' 🔥';floatText(stage.clientWidth/2,stage.clientHeight/2-40,'连环暴击！','#ffc94d')}
   clearTimeout(comboTimer);comboTimer=setTimeout(()=>{el.classList.remove('show');combo=0},1400)
 }
-function scoreUp(x,y){merit+=1;money+=1000;hits+=1;$('merit').textContent=merit;$('money').textContent=money.toLocaleString();$('hits').textContent=hits;burst(x,y);shockwave(x,y);floatText(x-34,y-12,'功德 +1',getComputedStyle(document.documentElement).getPropertyValue('--green').trim());floatText(x+42,y+18,'¥ +1000',getComputedStyle(document.documentElement).getPropertyValue('--gold').trim());bumpCombo();if(navigator.vibrate)navigator.vibrate(20)}
+function scoreUp(x,y){merit+=1;money+=1000;hits+=1;renderStats();saveStats();burst(x,y);shockwave(x,y);floatText(x-34,y-12,'功德 +1',getComputedStyle(document.documentElement).getPropertyValue('--green').trim());floatText(x+42,y+18,'¥ +1000',getComputedStyle(document.documentElement).getPropertyValue('--gold').trim());bumpCombo();if(navigator.vibrate)navigator.vibrate(20)}
+function renderStats(){$('merit').textContent=merit;$('money').textContent=money.toLocaleString();$('hits').textContent=hits;$('vname').textContent=name;$('nameInput').value=name}
 function hurt(v){v.classList.remove('hurt');void v.offsetWidth;v.classList.add('hurt');clearTimeout(v._ht);v._ht=setTimeout(()=>v.classList.remove('hurt'),180)}
 function limitDecals(){while(decal.children.length>MAX_DECALS)decal.removeChild(decal.firstChild)}
 
@@ -361,7 +370,7 @@ document.querySelectorAll('.mode').forEach(btn=>{
     else{villain.style.display='block';holes.style.display='none';$('tip').textContent=mode===0?'在小人身上点一下 = 扎一针（点哪扎哪）':'点小人 = 皮鞋狠踩，踩一次死一次';}
   };
 });
-function applyName(){name=$('nameInput').value.trim()||'坏领导';$('vname').textContent=name;sfx('coin')}
+function applyName(){name=$('nameInput').value.trim()||'小人';$('vname').textContent=name;saveStats();sfx('coin')}
 $('setName').onclick=applyName;
 $('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')applyName()});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

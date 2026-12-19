@@ -24,44 +24,45 @@
     background:radial-gradient(1000px 520px at 50% -10%,var(--bg2),var(--bg));
     color:var(--ink);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)
   }
-  header{text-align:center;padding:30px 16px 4px}
+  header{text-align:center;padding:40px 16px 8px}
   .seal{
-    width:74px;height:74px;margin:0 auto 12px;border:2px solid var(--gold);border-radius:50%;
+    width:96px;height:96px;margin:0 auto 18px;border:2px solid var(--gold);border-radius:50%;
     display:flex;align-items:center;justify-content:center;position:relative;
-    box-shadow:0 0 24px rgba(214,170,83,.18),inset 0 0 18px rgba(214,170,83,.08)
+    box-shadow:0 0 34px rgba(214,170,83,.24),inset 0 0 24px rgba(214,170,83,.1)
   }
-  .seal::before,.seal::after{content:'';position:absolute;inset:5px;border:1px solid var(--gold2);border-radius:50%}
-  .seal b{font-family:"STKaiti","KaiTi",serif;font-size:30px;color:var(--gold);letter-spacing:0}
-  header h1{font-size:23px;margin:0;font-weight:700;letter-spacing:4px;color:var(--ink)}
+  .seal::before,.seal::after{content:'';position:absolute;inset:6px;border:1px solid var(--gold2);border-radius:50%}
+  .seal b{font-family:"STKaiti","KaiTi",serif;font-size:42px;color:var(--gold);letter-spacing:0}
+  header h1{font-size:31px;margin:0;font-weight:700;letter-spacing:5px;color:var(--ink)}
   header h1 em{font-style:normal;color:var(--gold)}
-  header p{font-size:11px;color:var(--sub);margin:8px 0 0;letter-spacing:1px}
+  header p{font-size:14px;color:var(--sub);margin:12px 0 0;letter-spacing:2px}
 
   .install{
     max-width:520px;margin:16px auto 0;padding:0 16px;
   }
   .install button{
-    width:100%;padding:12px;border:1px solid var(--gold2);border-radius:14px;
+    width:100%;padding:15px;border:1px solid var(--gold2);border-radius:14px;
     background:linear-gradient(135deg,rgba(214,170,83,.16),rgba(143,107,46,.08));
-    color:var(--gold);font-size:13px;font-weight:600;letter-spacing:1px;cursor:pointer;font-family:inherit;
+    color:var(--gold);font-size:15px;font-weight:600;letter-spacing:1px;cursor:pointer;font-family:inherit;
   }
   .install button:active{transform:scale(.98)}
   .install .hint{font-size:11px;color:var(--sub);line-height:1.7;margin:6px 2px 0;text-align:center}
+  .install .copy-btn{margin-top:8px;padding:10px;background:transparent;border:1px dashed var(--gold2);color:var(--sub);font-size:12px}
 
-  .grid{max-width:520px;margin:18px auto 0;padding:0 16px;display:flex;flex-direction:column;gap:14px}
+  .grid{max-width:560px;margin:24px auto 0;padding:0 16px;display:flex;flex-direction:column;gap:16px}
   .item{
-    display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);
-    border-radius:18px;padding:18px;text-decoration:none;color:inherit;
+    display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:22px 20px;text-decoration:none;color:inherit;
     box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .15s,border-color .15s;
   }
   .item:active{transform:scale(.98);border-color:var(--gold2)}
   .ico{
-    width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;
-    font-size:28px;flex-shrink:0;border:1px solid rgba(214,170,83,.2)
+    width:74px;height:74px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+    font-size:38px;flex-shrink:0;border:1px solid rgba(214,170,83,.2)
   }
   .i1{background:#2a1a18}.i2{background:#2a2318}.i3{background:#1a2520}
-  .txt h2{font-size:16px;margin:0 0 4px;letter-spacing:.5px}
-  .txt p{font-size:12px;color:var(--sub);margin:0;line-height:1.5}
-  .tag{font-size:10px;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle;border:1px solid}
+  .txt h2{font-size:20px;margin:0 0 6px;letter-spacing:.5px}
+  .txt p{font-size:14px;color:var(--sub);margin:0;line-height:1.5}
+  .tag{font-size:12px;padding:2px 10px;border-radius:10px;margin-left:8px;vertical-align:middle;border:1px solid}
   .free{background:#1e2a20;color:#7fd6a3;border-color:#2f4a38}
   .main-tag{background:#2a2118;color:var(--gold);border-color:var(--gold2)}
   .arrow{margin-left:auto;font-size:22px;color:var(--gold2)}
@@ -80,18 +81,19 @@
 <header>
   <div class="seal"><b>壬</b></div>
   <h1>小六壬 · <em>道系中登</em></h1>
-  <p>掐指一算 · 踩小人出气 · 静心解压 · 全部免费</p>
+  <p>道门掐指断吉凶 · 踩小人出气 · 静心解压 · 全部免费</p>
 </header>
 
 <div class="install" id="installBox">
   <button id="installBtn">📲 安装到手机桌面（像 App 一样用）</button>
   <p class="hint" id="installHint">点上方按钮，或浏览器菜单里选「添加到主屏幕」</p>
+  <button class="copy-btn" id="copyBtn">🔗 复制地址，换浏览器打开</button>
 </div>
 
 <div class="grid">
   <a class="item" href="liuren.html">
-    <div class="ico i2">🖐️</div>
-    <div class="txt"><h2>小六壬掐指 <span class="tag free">免费</span></h2><p>诸葛马前课，阳历自动转农历，三才合论温和解读</p></div>
+    <div class="ico i2">☯️</div>
+    <div class="txt"><h2>道门掐指断吉凶 <span class="tag main-tag">正统</span></h2><p>诸葛马前课 · 李淳风六壬时课，掐指测算成败好坏</p></div>
     <div class="arrow">›</div>
   </a>
   <a class="item" href="pinch.html">
@@ -114,26 +116,60 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* PWA 安装引导 */
+/* ===== PWA 安装引导（按浏览器精确兜底） ===== */
 let deferredPrompt=null;
 const btn=document.getElementById('installBtn');
 const hint=document.getElementById('installHint');
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
+const ua=navigator.userAgent;
+const isIOS=/iPhone|iPad|iPod/i.test(ua);
+const isHarmony=/HarmonyOS|ArkWeb|HuaweiBrowser/i.test(ua);
+const isWeixin=/MicroMessenger/i.test(ua);
+const isQQ=/QQ\//i.test(ua);
+const isEdge=/Edg(e|A|iOS)?\//i.test(ua);
+const isStandalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+
+function toast(msg,ms=3200){const t=document.getElementById('toast');t.innerHTML=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),ms)}
+
+/* 不支持安装的浏览器：给出对应打开方式 */
+function unsupportedTip(){
+  if(isWeixin)return '微信内置浏览器装不了。<br>点右上「···」→「在浏览器打开」，再装到桌面';
+  if(isQQ)return 'QQ 内置浏览器装不了。<br>点右上「···」→「用浏览器打开」，再装到桌面';
+  if(isEdge)return 'Edge 手机端没有「添加到桌面」。请用系统浏览器打开本页再安装（下方一键复制地址）';
+  if(isIOS)return '用 <b>Safari</b> 打开本页 → 底部「分享」→「添加到主屏幕」';
+  if(isHarmony)return '点浏览器菜单 →「添加到桌面」；若没有，请用华为浏览器打开';
+  return '点浏览器菜单 →「添加到主屏幕 / 安装应用」';
+}
+
 window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();deferredPrompt=e;btn.style.display='block';
-  hint.textContent='安装后可从桌面直接打开，支持离线使用';
+  e.preventDefault();deferredPrompt=e;
+  hint.innerHTML='安装后可从桌面直接打开，支持离线使用';
 });
 btn.addEventListener('click',async()=>{
-  if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice;deferredPrompt=null;
-    toast(r.outcome==='accepted'?'安装成功，去桌面找它吧':'已取消安装');
+  if(deferredPrompt){
+    deferredPrompt.prompt();const r=await deferredPrompt.userChoice;deferredPrompt=null;
+    toast(r.outcome==='accepted'?'安装成功，去桌面找它吧 ⚡':'已取消安装');
   }else{
-    const ua=navigator.userAgent;
-    if(/iPhone|iPad|iPod/i.test(ua))toast('点底部「分享」→「添加到主屏幕」即可');
-    else if(/HarmonyOS/i.test(ua))toast('点浏览器菜单 →「添加到桌面」即可');
-    else toast('点浏览器菜单 →「添加到主屏幕 / 安装应用」即可');
+    toast(unsupportedTip(),5000);
+  }
+});
+/* 一键复制地址 */
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const url=location.href.split('#')[0];
+  try{await navigator.clipboard.writeText(url);toast('地址已复制，粘贴到系统浏览器打开即可')}
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('地址已复制，粘贴到系统浏览器打开即可')}catch(_){toast('请长按地址栏手动复制')}
+    ta.remove();
   }
 });
 window.addEventListener('appinstalled',()=>toast('安装成功 ⚡'));
+/* 独立运行环境 / 不支持提示的浏览器，隐藏安装区 */
+if(isStandalone){
+  document.getElementById('installBox').style.display='none';
+}else{
+  // 首屏按 UA 显示贴切提示；beforeinstallprompt 触发时会被覆盖为原生安装提示
+  hint.innerHTML=unsupportedTip();
+}
 /* 独立运行环境提示 */
 if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){
   document.getElementById('installBox').style.display='none';
