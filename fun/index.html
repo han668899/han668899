@@ -2,49 +2,101 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#f5f1e9">
-<title>摸鱼解压铺</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#171310">
+<meta name="description" content="小六壬·道系中登 —— 掐指起课、踩小人解压、静心小游戏，玄学+解压一体。"
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="道系中登">
+<title>小六壬 · 道系中登</title>
 <style>
-  :root{--bg:#f5f1e9;--card:#fffdf9;--ink:#3b342a;--sub:#8d8272;--line:#e6dcc9;--gold:#b8873b;--red:#e8514a}
+  :root{
+    --bg:#171310;--bg2:#241d17;--card:#211b16;--ink:#f5ece0;--sub:#a99a86;
+    --line:#3d3228;--gold:#d6aa53;--gold2:#8f6b2e;--red:#c4302a;
+  }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;min-height:100%}
-  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
-  header{text-align:center;padding:34px 16px 6px}
-  header h1{font-size:24px;margin:0;font-weight:700;letter-spacing:2px}
-  header p{font-size:12px;color:var(--sub);margin:8px 0 0}
-  .grid{max-width:520px;margin:24px auto;padding:0 16px;display:flex;flex-direction:column;gap:14px}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1000px 520px at 50% -10%,var(--bg2),var(--bg));
+    color:var(--ink);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)
+  }
+  header{text-align:center;padding:30px 16px 4px}
+  .seal{
+    width:74px;height:74px;margin:0 auto 12px;border:2px solid var(--gold);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;position:relative;
+    box-shadow:0 0 24px rgba(214,170,83,.18),inset 0 0 18px rgba(214,170,83,.08)
+  }
+  .seal::before,.seal::after{content:'';position:absolute;inset:5px;border:1px solid var(--gold2);border-radius:50%}
+  .seal b{font-family:"STKaiti","KaiTi",serif;font-size:30px;color:var(--gold);letter-spacing:0}
+  header h1{font-size:23px;margin:0;font-weight:700;letter-spacing:4px;color:var(--ink)}
+  header h1 em{font-style:normal;color:var(--gold)}
+  header p{font-size:11px;color:var(--sub);margin:8px 0 0;letter-spacing:1px}
+
+  .install{
+    max-width:520px;margin:16px auto 0;padding:0 16px;
+  }
+  .install button{
+    width:100%;padding:12px;border:1px solid var(--gold2);border-radius:14px;
+    background:linear-gradient(135deg,rgba(214,170,83,.16),rgba(143,107,46,.08));
+    color:var(--gold);font-size:13px;font-weight:600;letter-spacing:1px;cursor:pointer;font-family:inherit;
+  }
+  .install button:active{transform:scale(.98)}
+  .install .hint{font-size:11px;color:var(--sub);line-height:1.7;margin:6px 2px 0;text-align:center}
+
+  .grid{max-width:520px;margin:18px auto 0;padding:0 16px;display:flex;flex-direction:column;gap:14px}
   .item{
     display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);
-    border-radius:18px;padding:18px;text-decoration:none;color:inherit;box-shadow:0 6px 20px rgba(120,95,55,.06);
-    transition:transform .15s,box-shadow .15s;
+    border-radius:18px;padding:18px;text-decoration:none;color:inherit;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .15s,border-color .15s;
   }
-  .item:active{transform:scale(.98)}
-  .ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
-  .i1{background:#fde9e7}.i2{background:#f5ecd8}.i3{background:#e6f0ea}
-  .txt h2{font-size:16px;margin:0 0 4px}
+  .item:active{transform:scale(.98);border-color:var(--gold2)}
+  .ico{
+    width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    font-size:28px;flex-shrink:0;border:1px solid rgba(214,170,83,.2)
+  }
+  .i1{background:#2a1a18}.i2{background:#2a2318}.i3{background:#1a2520}
+  .txt h2{font-size:16px;margin:0 0 4px;letter-spacing:.5px}
   .txt p{font-size:12px;color:var(--sub);margin:0;line-height:1.5}
-  .tag{font-size:10px;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle}
-  .free{background:#e7f3ea;color:#3f8c58}
-  .pay{background:#f5ecd8;color:var(--gold)}
-  .arrow{margin-left:auto;font-size:20px;color:var(--sub)}
-  footer{text-align:center;font-size:10px;color:#b3a894;padding:20px 16px 30px;line-height:1.7}
+  .tag{font-size:10px;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle;border:1px solid}
+  .free{background:#1e2a20;color:#7fd6a3;border-color:#2f4a38}
+  .main-tag{background:#2a2118;color:var(--gold);border-color:var(--gold2)}
+  .arrow{margin-left:auto;font-size:22px;color:var(--gold2)}
+
+  footer{text-align:center;font-size:10px;color:#7d7060;padding:22px 16px 30px;line-height:1.8}
+  .toast{
+    position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);
+    background:var(--card);border:1px solid var(--gold2);color:var(--gold);
+    padding:10px 18px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:99;
+    box-shadow:0 8px 24px rgba(0,0,0,.4)
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <header>
-  <h1>摸鱼解压铺 ⚡</h1>
-  <p>累了就进来歇会儿 · 免费开源 · 摸鱼快乐</p>
+  <div class="seal"><b>壬</b></div>
+  <h1>小六壬 · <em>道系中登</em></h1>
+  <p>掐指一算 · 踩小人出气 · 静心解压 · 全部免费</p>
 </header>
+
+<div class="install" id="installBox">
+  <button id="installBtn">📲 安装到手机桌面（像 App 一样用）</button>
+  <p class="hint" id="installHint">点上方按钮，或浏览器菜单里选「添加到主屏幕」</p>
+</div>
+
 <div class="grid">
-  <a class="item" href="pinch.html">
-    <div class="ico i1">😤</div>
-    <div class="txt"><h2>踩小人 <span class="tag free">免费</span></h2><p>写下名字，针扎、砸地鼠、脚踩，功德金钱双丰收</p></div>
-    <div class="arrow">›</div>
-  </a>
   <a class="item" href="liuren.html">
     <div class="ico i2">🖐️</div>
-    <div class="txt"><h2>小六壬掐指 <span class="tag pay">¥3/次</span></h2><p>诸葛马前课，掐指起课，温和解读与道家建议</p></div>
+    <div class="txt"><h2>小六壬掐指 <span class="tag free">免费</span></h2><p>诸葛马前课，阳历自动转农历，三才合论温和解读</p></div>
+    <div class="arrow">›</div>
+  </a>
+  <a class="item" href="pinch.html">
+    <div class="ico i1">😤</div>
+    <div class="txt"><h2>踩小人 <span class="tag free">免费</span></h2><p>写下名字，针扎 / 砸地鼠 / 脚踩，功德金钱双丰收</p></div>
     <div class="arrow">›</div>
   </a>
   <a class="item" href="../relax/index.html">
@@ -53,6 +105,43 @@
     <div class="arrow">›</div>
   </a>
 </div>
-<footer>摸鱼解压铺 · 全部开源免费（小六壬完整卦解除外）<br>解压为主 · 娱乐为辅 · 请勿较真</footer>
+
+<footer>
+  小六壬为传统民俗文化，仅供娱乐与文化体验<br>
+  解压为主 · 娱乐为辅 · 请勿作为重大决策依据 · 心宽则路广
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* PWA 安装引导 */
+let deferredPrompt=null;
+const btn=document.getElementById('installBtn');
+const hint=document.getElementById('installHint');
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;btn.style.display='block';
+  hint.textContent='安装后可从桌面直接打开，支持离线使用';
+});
+btn.addEventListener('click',async()=>{
+  if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice;deferredPrompt=null;
+    toast(r.outcome==='accepted'?'安装成功，去桌面找它吧':'已取消安装');
+  }else{
+    const ua=navigator.userAgent;
+    if(/iPhone|iPad|iPod/i.test(ua))toast('点底部「分享」→「添加到主屏幕」即可');
+    else if(/HarmonyOS/i.test(ua))toast('点浏览器菜单 →「添加到桌面」即可');
+    else toast('点浏览器菜单 →「添加到主屏幕 / 安装应用」即可');
+  }
+});
+window.addEventListener('appinstalled',()=>toast('安装成功 ⚡'));
+/* 独立运行环境提示 */
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){
+  document.getElementById('installBox').style.display='none';
+}
+/* 注册 Service Worker */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
 </body>
 </html>

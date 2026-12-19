@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#1a1614">
+<meta name="theme-color" content="#171310">
+<meta name="description" content="踩小人解压出气筒：针扎、砸地鼠、脚踩三玩法，功德金钱双丰收。">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="道系中登">
 <title>踩小人 · 解压出气筒</title>
 <style>
   :root{
@@ -233,26 +240,38 @@ function sfx(type){
     else if(type==='coin'){[880,1320,1760].forEach((f,i)=>tone('sine',f,f,.14,.08,i*.05))}
   }catch(e){}
 }
-$('soundBtn').onclick=function(){soundOn=!soundOn;this.textContent=soundOn?'🔊':'🔇'};
+try{soundOn=localStorage.getItem('dds_sound')!=='0'}catch(e){}
+$('soundBtn').textContent=soundOn?'🔊':'🔇';
+$('soundBtn').onclick=function(){soundOn=!soundOn;this.textContent=soundOn?'🔊':'🔇';try{localStorage.setItem('dds_sound',soundOn?'1':'0')}catch(e){}};
 
 /* ===== 特效 ===== */
 const EMOJI=['💥','✨','💰','🔥','⭐','💎','🎯','😵'];
 function burst(x,y){for(let i=0;i<7;i++){const p=document.createElement('div');p.className='particle';p.textContent=EMOJI[Math.floor(Math.random()*EMOJI.length)];p.style.left=x+'px';p.style.top=y+'px';const a=Math.random()*Math.PI*2,d=45+Math.random()*80;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');stage.appendChild(p);setTimeout(()=>p.remove(),800)}}
 function floatText(x,y,text,color){const f=document.createElement('div');f.className='float';f.textContent=text;f.style.left=x+'px';f.style.top=y+'px';f.style.color=color;stage.appendChild(f);setTimeout(()=>f.remove(),1000)}
 function shockwave(x,y){const s=document.createElement('div');s.className='shock';s.style.left=x+'px';s.style.top=y+'px';stage.appendChild(s);setTimeout(()=>s.remove(),350)}
-function bumpCombo(){combo++;const el=$('combo');el.textContent='COMBO ×'+combo;el.classList.add('show');clearTimeout(comboTimer);comboTimer=setTimeout(()=>{el.classList.remove('show');combo=0},1200)}
+function bumpCombo(){
+  combo++;const el=$('combo');el.textContent='COMBO ×'+combo;el.classList.add('show');
+  if(combo>0&&combo%10===0){sfx('coin');el.textContent='🔥 暴击 ×'+combo+' 🔥';floatText(stage.clientWidth/2,stage.clientHeight/2-40,'连环暴击！','#ffc94d')}
+  clearTimeout(comboTimer);comboTimer=setTimeout(()=>{el.classList.remove('show');combo=0},1400)
+}
 function scoreUp(x,y){merit+=1;money+=1000;hits+=1;$('merit').textContent=merit;$('money').textContent=money.toLocaleString();$('hits').textContent=hits;burst(x,y);shockwave(x,y);floatText(x-34,y-12,'功德 +1',getComputedStyle(document.documentElement).getPropertyValue('--green').trim());floatText(x+42,y+18,'¥ +1000',getComputedStyle(document.documentElement).getPropertyValue('--gold').trim());bumpCombo();if(navigator.vibrate)navigator.vibrate(20)}
 function hurt(v){v.classList.remove('hurt');void v.offsetWidth;v.classList.add('hurt');clearTimeout(v._ht);v._ht=setTimeout(()=>v.classList.remove('hurt'),180)}
 function limitDecals(){while(decal.children.length>MAX_DECALS)decal.removeChild(decal.firstChild)}
 
-/* 真实血泊素材（地面累积） */
+/* 血泊（内联 SVG，无外部素材依赖） */
+function puddleSVG(){
+  const c=['#8e0f0f','#a31212','#c41b1b'][Math.floor(Math.random()*3)];
+  const seeds=[];
+  for(let i=0;i<5;i++){const a=Math.random()*Math.PI*2,d=34+Math.random()*12;seeds.push(`<ellipse cx="${50+Math.cos(a)*d}" cy="${50+Math.sin(a)*d}" rx="${6+Math.random()*8}" ry="${5+Math.random()*7}" fill="${c}" opacity=".85"/>`)}
+  return `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><g>${seeds.join('')}<path d="M50 8 Q64 14 68 26 Q86 30 82 46 Q90 60 74 68 Q70 86 52 82 Q36 92 28 76 Q10 72 16 54 Q8 40 22 30 Q26 14 50 8 Z" fill="${c}" opacity=".92"/><ellipse cx="42" cy="40" rx="12" ry="8" fill="#fff" opacity=".12"/></g></svg>`;
+}
 function addPuddle(x,y,size,op){
   const p=document.createElement('div');p.className='blood-puddle';
   p.style.left=x+'px';p.style.top=y+'px';
   p.style.width=size+'px';p.style.height=size+'px';
   p.style.setProperty('--rot',(Math.random()*360)+'deg');
   p.style.setProperty('--op',op||.92);
-  p.innerHTML='<img src="assets/blood.png" style="width:100%;height:100%;display:block">';
+  p.innerHTML=puddleSVG();
   bloodFloor.appendChild(p);
   while(bloodFloor.children.length>MAX_PUDDLES)bloodFloor.removeChild(bloodFloor.firstChild);
 }
@@ -275,7 +294,10 @@ villain.addEventListener('pointerdown',e=>{
 function needleSVG(){return `<svg viewBox="0 0 20 86" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ng" x1="0" x2="1"><stop offset="0" stop-color="#7b848d"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#868f98"/></linearGradient></defs><path d="M10 85 L7.6 68 L12.4 68 Z" fill="#e3e9ee"/><rect x="8.6" y="14" width="2.8" height="55" fill="url(#ng)"/><rect x="9.4" y="14" width=".7" height="55" fill="#fff" opacity=".85"/><ellipse cx="10" cy="11" rx="3.6" ry="6.5" fill="none" stroke="#b8c1c9" stroke-width="1.8"/><path d="M10 11 Q18 28 11 48" fill="none" stroke="#e8514a" stroke-width="1.5"/></svg>`}
 function pinSVG(){return `<svg viewBox="0 0 16 58" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#7b848d"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#868f98"/></linearGradient></defs><rect x="6.8" y="6" width="2.6" height="44" fill="url(#pg)"/><path d="M6.8 50 L8.1 57 L9.4 50 Z" fill="#b9c2ca"/><circle cx="8.1" cy="5" r="4.6" fill="#e8514a" stroke="#a31212" stroke-width="1"/><circle cx="6.8" cy="3.8" r="1.3" fill="#fff" opacity=".75"/></svg>`}
 
-/* ===== 模式3 脚踩：侧面皮鞋踩扁 + 满地真血 ===== */
+/* ===== 模式3 脚踩：侧面皮鞋踩扁 + 满地血泊 ===== */
+function shoeSVG(){
+  return `<svg viewBox="0 0 230 96" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3d"/><stop offset=".5" stop-color="#141416"/><stop offset="1" stop-color="#050505"/></linearGradient></defs><path d="M28 6 Q34 2 46 4 L74 14 Q86 18 96 30 L150 48 Q196 56 214 66 Q224 72 220 80 Q216 86 200 86 L26 86 Q16 84 16 74 L16 20 Q16 10 28 6 Z" fill="url(#sh)" stroke="#000" stroke-width="2"/><path d="M20 78 Q100 84 216 78 L216 84 Q120 88 20 84 Z" fill="#0a0a0a"/><path d="M24 20 Q40 24 58 20 M30 32 Q48 36 66 30 M38 44 Q56 48 74 42" stroke="#5a5a5e" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M60 22 L72 34 M70 20 L82 30" stroke="#8a8a8e" stroke-width="2" fill="none"/><path d="M150 50 Q190 58 212 68" stroke="#4a4a4e" stroke-width="2" fill="none"/></svg>`;
+}
 let deadTimer=null;
 function stomp(e){
   if(mode!==2)return;e.preventDefault();
@@ -284,10 +306,10 @@ function stomp(e){
   const cy=(e.clientY||(e.touches&&e.touches[0].clientY))||(sr.top+sr.height/2);
   const sx=cx-sr.left,sy=cy-sr.top;
   scoreUp(sx,sy);sfx('stomp');hurt(villain);
-  // 侧面皮鞋踩下
+  // 侧面皮鞋踩下（内联 SVG）
   const f=document.createElement('div');f.className='shoe-img';
   f.style.left=(sx-115)+'px';f.style.top=(sy-95)+'px';
-  f.innerHTML='<img src="assets/shoe.png" style="width:100%;display:block">';
+  f.innerHTML=shoeSVG();
   stage.appendChild(f);setTimeout(()=>f.remove(),440);
   // 踩死：压扁
   villain.classList.remove('dead');void villain.offsetWidth;villain.classList.add('dead');
@@ -303,7 +325,10 @@ function stomp(e){
 }
 villain.addEventListener('pointerdown',e=>{if(mode===2)stomp(e)});
 
-/* ===== 模式2 砸地鼠：真实锤子 ===== */
+/* ===== 模式2 砸地鼠：真实锤子（内联 SVG） ===== */
+function hammerSVG(){
+  return `<svg viewBox="0 0 130 100" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hd" x1="0" x2="1"><stop offset="0" stop-color="#8b9299"/><stop offset=".5" stop-color="#e8edf1"/><stop offset="1" stop-color="#7b828a"/></linearGradient><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5813f"/><stop offset="1" stop-color="#6e4a1f"/></linearGradient></defs><rect x="60" y="36" width="12" height="62" rx="5" fill="url(#hw)" stroke="#4a3013" stroke-width="1.5"/><rect x="22" y="8" width="88" height="36" rx="6" fill="url(#hd)" stroke="#5c636a" stroke-width="2"/><rect x="22" y="8" width="12" height="36" rx="4" fill="#6b7279"/><rect x="98" y="8" width="12" height="36" rx="4" fill="#6b7279"/><path d="M36 12 L98 12" stroke="#fff" stroke-width="2" opacity=".6"/></svg>`;
+}
 const moles=[...document.querySelectorAll('.mole')];
 let moleTimer=null;
 function popMole(){moles.forEach(m=>m.classList.remove('up','hitmole'));const n=Math.floor(Math.random()*moles.length);const m=moles[n];m.querySelector('.mlabel').textContent=name;m.classList.add('up');clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('up'),1200)}
@@ -313,10 +338,10 @@ moles.forEach(m=>m.addEventListener('pointerdown',e=>{
   const sr=stage.getBoundingClientRect(),mr=m.getBoundingClientRect();
   const sx=mr.left+mr.width/2-sr.left,sy=mr.top+mr.height/2-sr.top;
   scoreUp(sx,sy);sfx('hammer');
-  // 真实锤子挥下
+  // 真实锤子挥下（内联 SVG）
   const h=document.createElement('div');h.className='hammer-img';
   h.style.left=(sx-32)+'px';h.style.top=(sy-104)+'px';
-  h.innerHTML='<img src="assets/hammer.png" style="width:100%;display:block">';
+  h.innerHTML=hammerSVG();
   stage.appendChild(h);setTimeout(()=>h.remove(),340);
   m.classList.remove('hitmole');void m.offsetWidth;m.classList.add('hitmole');
   for(let i=0;i<3;i++){const s=document.createElement('div');s.className='star';s.textContent='⭐';s.style.left=(sx-8+Math.random()*16)+'px';s.style.top=(sy-10)+'px';const a=-Math.PI/2+(i-1)*.8;s.style.setProperty('--sx',Math.cos(a)*48+'px');s.style.setProperty('--sy',Math.sin(a)*48+'px');stage.appendChild(s);setTimeout(()=>s.remove(),600)}
@@ -339,6 +364,7 @@ document.querySelectorAll('.mode').forEach(btn=>{
 function applyName(){name=$('nameInput').value.trim()||'坏领导';$('vname').textContent=name;sfx('coin')}
 $('setName').onclick=applyName;
 $('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')applyName()});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
