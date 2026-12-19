@@ -2,6 +2,25 @@
 
 Ready-to-post copy for launching this project. Each file is self-contained — open it, copy the text, paste and post.
 
+## 🚀 Start here: `launchpad.html`
+
+**Open `launchpad.html` in a browser** — it has every title and body preloaded,
+one-click copy, direct links to each submit page, and a progress tracker saved
+locally. You only need to **copy → paste → submit**. The only step that can't be
+automated is logging into your own account on each platform.
+
+## 🖼 Ready-made gallery images: `images/`
+
+Five 1270×760 PNGs for the Product Hunt gallery (no screenshots needed):
+
+| Image | Content |
+| --- | --- |
+| `1-hero.png` | Logo + tagline + install platforms |
+| `2-divination.png` | Finger divination features |
+| `3-culture.png` | The "xiaoren" cultural note |
+| `4-games.png` | Vent + chill games |
+| `5-install.png` | PWA install guide by platform |
+
 | File | Where to post | When |
 | --- | --- | --- |
 | `show-hn.md` | https://news.ycombinator.com/submit | **Weekday morning, 8–10am US Eastern**. Highest impact — do this first. |
