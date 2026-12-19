@@ -29,6 +29,17 @@
   header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:2px}
   header h1 span{color:var(--red)}
   header p{font-size:11px;color:var(--sub);margin:3px 0 0}
+  .culture-note{
+    max-width:520px;margin:8px auto 0;padding:8px 12px;text-align:left;
+    background:rgba(255,201,77,.07);border:1px solid rgba(255,201,77,.22);border-radius:10px;
+    font-size:11px;line-height:1.65;color:#d9c9a6;z-index:5;position:relative;
+  }
+  .culture-note b{color:var(--gold)}
+  .culture-note .cn-term{color:#f5ece2;font-weight:600}
+  .culture-note .close{
+    float:right;margin:-2px -4px 0 8px;background:none;border:none;color:var(--sub);
+    font-size:15px;line-height:1;cursor:pointer;padding:2px 4px;
+  }
 
   .namebar{display:flex;gap:8px;padding:6px 16px;max-width:520px;width:100%;margin:0 auto;z-index:5}
   .namebar input{
@@ -166,6 +177,10 @@
 <header>
   <h1><span data-i18n="pinch.title1">踩</span><span data-i18n="pinch.title2">小人</span><span data-i18n="pinch.title3"> · 出气筒</span></h1>
   <p data-i18n="pinch.sub">把名字写上去，狠狠出气 · 功德金钱双丰收</p>
+  <div class="culture-note" id="cultureNote">
+    <button class="close" id="cultureClose" aria-label="close">×</button>
+    <span data-i18n="pinch.culture" data-i18n-html="1"></span>
+  </div>
 </header>
 
 <div class="namebar">
@@ -383,6 +398,14 @@ document.querySelectorAll('.mode').forEach(btn=>{
 function applyName(){name=$('nameInput').value.trim()||T('pinch.name.val');$('vname').textContent=name;saveStats();sfx('coin')}
 $('setName').onclick=applyName;
 $('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')applyName()});
+/* 文化注解：可关闭，记忆在 localStorage */
+(function(){
+  const note=$('cultureNote'), closeBtn=$('cultureClose');
+  if(!note)return;
+  let hide=false;try{hide=localStorage.getItem('dds_culture_hide')==='1'}catch(e){}
+  if(hide)note.style.display='none';
+  closeBtn.addEventListener('click',()=>{note.style.display='none';try{localStorage.setItem('dds_culture_hide','1')}catch(e){}});
+})();
 /* 语言切换：更新当前模式提示；默认名跟随语言（用户自定义名不动） */
 if(window.I18N)I18N.onChange(()=>{
   $('tip').textContent=T(mode===0?'pinch.tip0':mode===1?'pinch.tip1':'pinch.tip2');

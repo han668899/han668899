@@ -54,8 +54,10 @@ Authentic Xiaoliu Ren — read the success, fortune and timing of any matter.
 - **Six topic categories** — career, wealth, love, study, health, travel
 - **Documented lineage** — sourced to the Ming *Yuxia Ji*; the six palaces, their elements, directions and verse are all explained
 
-### 😤 Vent on the Villain · 踩小人
+### 😤 Vent on the "Xiaoren" · 踩小人
 Write a name, let it out — earn merit and coins.
+
+> **Cultural note**: A **xiǎorén (小人)** is not simply a "villain". In Chinese culture it means a **petty, two-faced person of low character who schemes against you behind your back** — the opposite of a **jūnzǐ (君子)**, the noble person. The app explains this in-screen so the meaning isn't lost in translation.
 
 - **Needle** — tap anywhere to stab
 - **Whack** — pop-up villains, knock them down

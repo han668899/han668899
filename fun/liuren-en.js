@@ -83,7 +83,7 @@
         'Da\'an: Your work foundation is solid — advance the current project at its own pace; now is not the time to jump ship or push aggressively. Holding your gains is the win.',
         'Liulian: Work drags and repeats; projects stall. Don\'t rush — supply missing conditions and smooth relations first. Beware office gossip.',
         'Suxi: Career chances come fast — step up and speak up; interviews and talks favor you. Good news may come; seize the opening.',
-        'Chikou: Guard against workplace quarrels — listen more, speak less, keep important exchanges in writing. Don\'t clash with colleagues or bosses; beware small people.',
+        'Chikou: Guard against workplace quarrels — listen more, speak less, keep important exchanges in writing. Don\'t clash with colleagues or bosses; beware of two-faced people who scheme behind your back.',
         'Xiaoji: Good for cooperation and asking favors; teamwork flows, a benefactor appears. Fit for coordination and gathering resources — harmony breeds gain.',
         'Kongwang: This matter has no result yet — don\'t force it or add investment. Build your skills first; act when conditions ripen.'
       ]},
