@@ -43,7 +43,6 @@
     font-size:12px;color:var(--gold);background:#faf5e8;border:1px dashed var(--gold2);
     border-radius:10px;padding:8px 12px;line-height:1.7;min-height:18px;
   }
-
   .calc-btn{
     width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));
     color:#fff;font-size:15px;font-weight:600;letter-spacing:2px;cursor:pointer;font-family:inherit;
@@ -51,28 +50,25 @@
   }
   .calc-btn:disabled{opacity:.55}
 
-  /* 手（真实照片 + 光点掐指） */
+  /* 手（真实照片 + 真实拇指点按） */
   .hand-stage{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0}
-  .hand{width:250px;aspect-ratio:1728/2368;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(120,95,55,.16)}
-  .hand img{width:100%;height:100%;display:block;object-fit:cover}
-  .gong-dot{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
-  .dot-ring{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);border:2px solid var(--gold2);border-radius:50%;opacity:0;transition:.3s}
-  .dot-bg{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,253,248,.88);border:1px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--gold);font-weight:700;transition:.3s}
+  .hand{width:250px;aspect-ratio:555/760;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(120,95,55,.16)}
+  .hand img.palm{width:100%;height:100%;display:block;object-fit:cover}
+  .gong-dot{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
+  .dot-ring{position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);border:2px solid var(--gold2);border-radius:50%;opacity:0;transition:.3s}
+  .dot-bg{position:absolute;left:50%;top:50%;width:19px;height:19px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,253,248,.9);border:1px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--gold);font-weight:700;transition:.3s}
   .gong-dot.active .dot-ring{opacity:1;animation:pulse .9s ease-out infinite}
   @keyframes pulse{0%{transform:translate(-50%,-50%) scale(.8);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.7);opacity:0}}
   .gong-dot.active .dot-bg{background:var(--gold2);color:#fff;border-color:#fff;box-shadow:0 2px 10px rgba(184,135,59,.6);transform:translate(-50%,-50%) scale(1.15)}
-  /* 掐指光点 */
-  .count-light{
-    position:absolute;width:16px;height:16px;border-radius:50%;
-    background:radial-gradient(circle,#fff 0%,#ffd970 45%,rgba(255,190,60,0) 72%);
-    transform:translate(-50%,-50%);pointer-events:none;z-index:5;
-    box-shadow:0 0 16px 5px rgba(255,190,60,.7);
-    transition:left .42s cubic-bezier(.34,.8,.3,1),top .42s cubic-bezier(.34,.8,.3,1);
-    opacity:0;
+  /* 真实拇指（跟随意点按移动） */
+  .thumb-img{
+    position:absolute;width:20%;z-index:4;pointer-events:none;
+    transform-origin:50% 88%;
+    transition:left .45s cubic-bezier(.34,.8,.3,1),top .45s cubic-bezier(.34,.8,.3,1),transform .45s cubic-bezier(.34,.8,.3,1);
+    filter:drop-shadow(0 4px 6px rgba(120,80,50,.35));
   }
-  .count-light.on{opacity:1}
-  .count-light.press{animation:pressFlash .42s ease}
-  @keyframes pressFlash{0%{transform:translate(-50%,-50%) scale(.6)}40%{transform:translate(-50%,-50%) scale(1.5)}100%{transform:translate(-50%,-50%) scale(1)}}
+  .thumb-img.press{animation:thumbPress .45s ease}
+  @keyframes thumbPress{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(.88)}100%{transform:translate(-50%,-50%) scale(1)}}
   .step-label{font-size:13px;color:var(--gold);height:20px;text-align:center;letter-spacing:1px;font-weight:600}
 
   /* 结果 */
@@ -84,6 +80,11 @@
   .badge-ji{background:#e7f3ea;color:#3f8c58}
   .badge-xiong{background:#f8e9e6;color:#b85c4a}
   .gong-wrap{text-align:center}
+  .gist{
+    text-align:center;font-size:14px;line-height:1.8;color:var(--ink2);
+    background:linear-gradient(135deg,#fbf6ec,#f6eddc);border-radius:10px;padding:14px;margin:14px 0 4px;
+  }
+  .gist b{color:var(--gold)}
   .verse{
     background:linear-gradient(135deg,#fbf6ec,#f6eddc);border-left:3px solid var(--gold2);
     padding:12px 14px;border-radius:8px;font-size:13px;line-height:1.9;color:var(--ink2);margin:14px 0;
@@ -102,10 +103,14 @@
     text-align:center;padding:18px;background:#faf6ec;border:1px dashed var(--gold2);border-radius:12px;
     color:var(--sub);font-size:13px;line-height:1.8;
   }
+  .lock b{color:var(--gold);font-size:16px}
   .pay-btn{
-    display:block;width:100%;max-width:260px;margin:12px auto 0;padding:11px;border:none;border-radius:10px;
-    background:var(--gold);color:#fff;font-size:14px;cursor:pointer;font-family:inherit;
+    display:block;width:100%;max-width:280px;margin:12px auto 0;padding:12px;border:none;border-radius:10px;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-size:15px;font-weight:600;
+    cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(184,135,59,.25);
   }
+  .full-content{display:none}
+  .full-content.on{display:block}
   .foot-note{text-align:center;font-size:10px;color:#b3a894;line-height:1.7;margin-top:16px}
 </style>
 </head>
@@ -123,7 +128,7 @@
     </div>
 
     <div id="timeMode">
-      <div class="field"><label>所问之事</label><input id="question" placeholder="如：此事能否顺利？" value="今日事宜是否顺遂"></div>
+      <div class="field"><label>所问之事（写得越具体，解读越准）</label><input id="question" placeholder="如：这个月去谈合作能成吗？" value="这个月去谈合作能顺利吗"></div>
       <div class="row">
         <div class="field"><label>阳历日期</label><input id="sdate" type="date"></div>
         <div class="field"><label>时辰（几点）</label><input id="stime" type="time" value="09:30"></div>
@@ -132,7 +137,7 @@
     </div>
 
     <div id="numMode" style="display:none">
-      <div class="field"><label>所问之事</label><input id="question2" placeholder="如：此事能否顺利？" value="今日事宜是否顺遂"></div>
+      <div class="field"><label>所问之事（写得越具体，解读越准）</label><input id="question2" placeholder="如：这事能不能成？" value="这次面试能通过吗"></div>
       <p style="font-size:11px;color:var(--sub);line-height:1.7;margin:0 0 10px">随心默想三数（月1–12、日1–30、时1–12），如报 4、12、9</p>
       <div class="row">
         <div class="field"><input id="n1" type="number" min="1" max="12" value="4" placeholder="月"></div>
@@ -147,14 +152,14 @@
   <div class="card">
     <div class="hand-stage">
       <div class="hand" id="hand">
-        <img src="assets/female_hand_left.png" alt="左手掌">
+        <img class="palm" src="assets/palm_base.jpg" alt="左手掌">
         <div class="gong-dot" id="d0"><div class="dot-ring"></div><div class="dot-bg">安</div></div>
         <div class="gong-dot" id="d1"><div class="dot-ring"></div><div class="dot-bg">连</div></div>
         <div class="gong-dot" id="d2"><div class="dot-ring"></div><div class="dot-bg">喜</div></div>
         <div class="gong-dot" id="d3"><div class="dot-ring"></div><div class="dot-bg">口</div></div>
         <div class="gong-dot" id="d4"><div class="dot-ring"></div><div class="dot-bg">吉</div></div>
         <div class="gong-dot" id="d5"><div class="dot-ring"></div><div class="dot-bg">亡</div></div>
-        <div class="count-light" id="countLight"></div>
+        <img class="thumb-img" id="thumbImg" src="assets/thumb.png" alt="拇指">
       </div>
       <div class="step-label" id="stepLabel">静候起课</div>
     </div>
@@ -165,17 +170,24 @@
       <div class="gong-name" id="gongName">大安</div>
       <div class="gong-badge" id="gongBadge">吉</div>
     </div>
-    <div class="verse" id="verse"></div>
-    <div class="sec-title">◆ 卦象解读</div>
-    <p class="sec-text" id="mean"></p>
-    <div class="sec-title">◆ 道家建议</div>
-    <div class="dao" id="dao"></div>
-    <div class="sec-title">◆ 实用建议</div>
-    <p class="sec-text" id="advice"></p>
-    <div class="encourage" id="encourage"></div>
+    <div class="gist" id="gist"></div>
+
+    <div class="full-content" id="fullContent">
+      <div class="verse" id="verse"></div>
+      <div class="sec-title">◆ 就你所问 · 具体分析</div>
+      <p class="sec-text" id="analysis"></p>
+      <div class="sec-title">◆ 卦象解读</div>
+      <p class="sec-text" id="mean"></p>
+      <div class="sec-title">◆ 道家建议</div>
+      <div class="dao" id="dao"></div>
+      <div class="sec-title">◆ 实用建议</div>
+      <p class="sec-text" id="advice"></p>
+      <div class="encourage" id="encourage"></div>
+    </div>
+
     <div class="lock" id="lock">
-      以上为基础解读<br>解锁完整卦解 · 应期与方位 · 详细指引<br><b>仅 ¥3 / 次</b>，物超所值
-      <button class="pay-btn" id="payBtn">¥3 解锁完整卦解</button>
+      以上为简断<br>解锁<b>完整卦解</b> · 针对你所问之事的具体分析<br>应期方位 · 道家指引 · 行动建议<br><b>仅 ¥3 / 次</b>，物超所值
+      <button class="pay-btn" id="payBtn">¥3 解锁完整解读</button>
     </div>
   </div>
 
@@ -187,43 +199,64 @@
 <script>
 /* ===== 六宫数据 ===== */
 const GONG=[
-  {name:'大安',ji:true,wx:'木',pos:'东',god:'青龙',num:'一、五、七',
+  {name:'大安',ji:true,wx:'木',pos:'东',god:'青龙',num:'一、五、七',gist:'<b>大安 · 事事安稳</b><br>根基稳固，宜守不宜动，按部就班自有好结果。',
    verse:'身不动时，属木青龙，凡谋事主一五七。断曰：大安事事昌，求财在坤方，失物去不远，宅舍保安康，行人身未动，病者主无妨，将军回田野，仔细与推详。',
    mean:'大安者，静也，安也。象征局势平稳、根基稳固，诸事按部就班自会顺遂。此时宜守不宜动，宜稳不宜急。就像春天的种子，看似静止，实则在地下扎根蓄力。',
    dao:'老子曰：「致虚极，守静笃。」大安之卦，正是教你守住内心的宁静。不必强求，不必焦躁。顺势而为，安分守己，福气自来。所谓「无为而无不为」，此刻的静，是最有力量的动。',
    advice:'手头的事按原计划推进即可，不必冒进。适合巩固已有成果、维护关系、梳理基础。若有合作，稳妥可靠。财务上宜保守理财，不宜投机。',
    encourage:'你脚下的根基比想象中稳固，安心走好每一步，好事自会水到渠成。🌿'},
-  {name:'留连',ji:false,wx:'水',pos:'北',god:'玄武',num:'二、八、十',
+  {name:'留连',ji:false,wx:'水',pos:'北',god:'玄武',num:'二、八、十',gist:'<b>留连 · 事多拖延</b><br>反复纠缠、悬而未决，急不得，越催越慢。',
    verse:'卒未归时，属水玄武，凡谋事主二八十。断曰：留连事难成，求谋日未明，官事只宜缓，去者未回程，失物南方见，急讨方称心，更须防口舌，人口且平平。',
    mean:'留连者，迟也，系也。象征事情拖延、反复纠缠、悬而未决。如流水遇阻，迂回前行。此时急不得，越催越慢，需要耐心等待条件成熟，或回头检查哪里出了纰漏。',
    dao:'《道德经》云：「企者不立，跨者不行。」踮着脚站不久，步子迈太大走不远。留连之卦提醒你：减速也是一种前进。静水流深，给时间一点时间，真相自会浮现。',
    advice:'事情推进偏慢，避免强推。适合复盘、补充条件、等待时机。注意沟通中的误会与口舌，话到嘴边留三分。财务上不宜大额投入，先观察。',
    encourage:'暂时的停留不是止步，而是在等一个更好的时机。沉住气，转机就在耐心之后。💧'},
-  {name:'速喜',ji:true,wx:'火',pos:'南',god:'朱雀',num:'三、六、九',
+  {name:'速喜',ji:true,wx:'火',pos:'南',god:'朱雀',num:'三、六、九',gist:'<b>速喜 · 喜事临门</b><br>时机成熟、消息来得快，宜速断速行，抓住机会。',
    verse:'人便至时，属火朱雀，凡谋事主三六九。断曰：速喜喜来临，求财向南行，失物申未午，逢人路上寻，官事有福德，病者无祸侵，田宅六畜吉，行人有信音。',
    mean:'速喜者，快也，喜也。象征消息来得迅速、时机已经成熟、喜事临门。如火之升腾，势不可挡。此时宜速断速行，抓住眼前机会，犹豫反而错失。',
    dao:'《易经》曰：「君子见几而作，不俟终日。」见到时机就要行动，不等一天结束。速喜之卦告诉你：当机会来敲门，别分析太久，先迈出那一步。火候到了，就该添柴。',
    advice:'时机有利，宜快速行动、主动出击。适合推进谈判、表达诉求、争取机会。有好消息可期待。财务上或有进账，但见好即收。',
    encourage:'风已经来了，张开帆吧！你的行动力正当时，抓住它，好事正在路上。🔥'},
-  {name:'赤口',ji:false,wx:'金',pos:'西',god:'白虎',num:'四、七、十',
+  {name:'赤口',ji:false,wx:'金',pos:'西',god:'白虎',num:'四、七、十',gist:'<b>赤口 · 谨防口舌</b><br>易生争执误会，慎言慎行，避锋芒，不争一时之气。',
    verse:'官事凶时，属金白虎，凡谋事主四七十。断曰：赤口主口舌，官非切要防，失物急去寻，行人有惊慌，鸡犬多作怪，病者出西方，更须防咒咀，恐怕染瘟癀。',
    mean:'赤口者，争也，慎也。象征口舌是非、争执误会、需要格外谨慎。如金之锋利，易伤人也易伤己。此时宜慎言慎行、避锋芒、不与人争一时之气。',
    dao:'老子说：「上善若水，水善利万物而不争。」锋芒太露，易折；言语太急，易祸。赤口之卦教你以柔克刚——退一步不是输，是把力气留给真正重要的事。',
    advice:'谨言慎行，避免争论与冲突。重要沟通多听少说，白纸黑字更稳妥。不宜签高风险协议。财务上控制开支，防意外损耗。',
    encourage:'管住嘴，就守住福。把这次的克制，变成下一次的底气。金子终究会发光，不急在这一刻。🛡️'},
-  {name:'小吉',ji:true,wx:'木',pos:'坤(西南)',god:'六合',num:'一、五、七',
+  {name:'小吉',ji:true,wx:'木',pos:'坤(西南)',god:'六合',num:'一、五、七',gist:'<b>小吉 · 和合有成</b><br>有贵人相助，事情朝好的方向走，温和推进即可。',
    verse:'人来喜时，属木六合，凡谋事主一五七。断曰：小吉最吉昌，路上好商量，阴人来报喜，失物在坤方，行人立便至，交关甚是强，凡事皆和合，病者祷上苍。',
    mean:'小吉者，和也，合也。象征和谐、合作、有贵人相助、事情朝着好的方向发展。如木之生长，顺其自然便有生机。此时宜温和推进、借力使力。',
    dao:'「和光同尘，与其光而不耀。」小吉之卦贵在一个和字。与人和、与事和、与己和。道家讲「上德不德，是以有德」，默默相助的贵人，往往在你不张扬时出现。',
    advice:'利于合作、沟通、求人办事。适合谈判、协调、寻求帮助。有好消息或贵人相助的迹象。财务上稳中有进，适合稳健收益。',
    encourage:'贵人常在身边，善意终有回响。保持温和与真诚，你的好人缘就是最大的底气。🍀'},
-  {name:'空亡',ji:false,wx:'土',pos:'中',god:'勾陈',num:'三、六、九',
+  {name:'空亡',ji:false,wx:'土',pos:'中',god:'勾陈',num:'三、六、九',gist:'<b>空亡 · 事多落空</b><br>条件未成熟、消息不明，宜暂停静观，不宜强求。',
    verse:'音信稀时，属土勾陈，凡谋事主三六九。断曰：空亡事不长，阴人多乖张，求财无利益，行人有灾殃，失物寻不见，官事有刑伤，病人逢暗鬼，禳解保安康。',
    mean:'空亡者，空也，止也。象征条件尚未成熟、消息不明、事情落空或徒劳。如土之沉厚，万物未生。此时宜暂停、静观、另寻出路，不宜强求与投入。',
    dao:'「大方无隅，大器晚成。」空亡不是终结，而是提醒你此刻的时机未到。与其在不成熟的事上耗力，不如回到自身、积蓄力量。虚怀若谷，方能容纳新的可能。',
    advice:'事情暂无结果，避免追加投入。适合暂停、反思、调整方向。不宜做重大决定。财务上保守为上，守住现有的就是赢。',
    encourage:'看似落空，实则是为你腾出空间去迎接更好的。清空是为了重新装满，希望一直都在。🌱'}
 ];
+
+/* ===== 类别识别 + 针对性分析 ===== */
+const CATS=[
+  {key:'事业',re:/工作|事业|职场|升职|面试|跳槽|领导|老板|同事|职位|辞职|调动|考核|项目/,
+   map:['大安：工作根基稳，手头项目按原节奏推进最稳妥，此刻不宜跳槽或贸然争取，守住现有成绩就是赢。','留连：工作易拖延反复，项目推进卡壳，别急着催，先回头补条件、理顺人际，谨防办公室口舌。','速喜：事业机会来得快，宜主动争取、尽快表态，面试谈判有利，好消息可期，见机行事别犹豫。','赤口：职场防口舌是非，少说多听，重要沟通留书面凭据，不与同事领导硬碰硬，谨防小人。','小吉：利于合作求人，团队配合顺畅，有贵人提携，适合协调沟通、争取资源，和气生财。','空亡：此事项暂无结果，不宜强推或追加投入，先沉淀提升自己，等条件成熟再行动。']},
+  {key:'财运',re:/钱|财|投资|生意|买卖|交易|合同|收入|彩票|股票|理财|借|还|利润/,
+   map:['大安：财库稳固，宜保守理财、稳守现有，不宜投机冒进，慢即是稳。','留连：钱财回笼慢，投资宜观望，不宜大额投入，谨防被拖欠款。','速喜：有进账之象，求财有利，但见好即收，快进快出莫贪心。','赤口：财务防意外损耗，控制开支，不宜签高风险合同，谨防因财起纠纷。','小吉：财运转好，合作生财，稳中有进，适合稳健收益与人脉变现。','空亡：求财难得，投入易落空，守住现有为上，暂缓投资与借贷。']},
+  {key:'感情',re:/感情|爱情|恋爱|结婚|对象|分手|复合|桃花|追求|婚姻|相亲|喜欢/,
+   map:['大安：感情稳定，宜顺其自然经营，不宜生变，安稳即是福。','留连：感情易纠缠反复，心事难决，别急着摊牌，给彼此时间想清楚。','速喜：感情有进展，表白沟通有利，好消息快到，主动一点别错过。','赤口：感情防口角，话到嘴边留三分，多听少争，避免一时冲动伤和气。','小吉：感情和合，有缓和与好消息，适合沟通修复、增进默契。','空亡：感情暂无进展或易落空，不宜强求，先照顾好自己，随缘为上。']},
+  {key:'学业',re:/考试|学习|备考|证书|注安|上岸|成绩|论文|读书|考研|资格/,
+   map:['大安：备考根基稳，按计划推进即可，稳扎稳打自有好结果，忌三天打鱼。','留连：学习易拖沓分心，进度偏慢，需重整节奏、补漏查缺。','速喜：学业有突破，效率提升，适合冲刺攻坚，抓住状态乘胜追击。','赤口：备考防分心与自我怀疑，少纠结，按部就班刷题记考点。','小吉：学习有贵人指点，方法得当，适合请教交流、查漏补缺。','空亡：此刻易学不进去，先调整状态，暂缓攻坚，夯实基础再出发。']},
+  {key:'健康',re:/健康|病|身体|手术|检查|症状|不舒服|养|体检/,
+   map:['大安：身体安稳，保持作息规律即可，无大碍，安心调养。','留连：病情易反复，需耐心调养、复查跟进，别急于求成。','速喜：健康趋好，恢复快，宜积极治疗与锻炼，好消息可期。','赤口：注意小病小痛，遵医嘱，忌讳乱吃药与拖延，小心为宜。','小吉：身体渐好，适合调理与咨询医生，心态平和有助康复。','空亡：症状不明，宜先检查确诊，勿自行揣测，及时就医为上。']},
+  {key:'出行',re:/出行|旅行|出差|搬家|搬家|旅游|出门|飞机|车|行程|搬/,
+   map:['大安：出行平安顺利，按原计划走即可，无需改动。','留连：行程易延误反复，多预留时间，防临时变动。','速喜：出行顺利，一路顺风，适合说走就走，有好体验。','赤口：出行注意安全与口角，遵守规则，谨防磕碰与纠纷。','小吉：出行有伴相助，一路顺遂，适合结伴而行。','空亡：行程易生变或取消，宜改期，谨慎安排。']}
+];
+const DEFAULT_MAP=['大安：诸事安稳，按部就班自会顺遂，宜守不宜动。','留连：事多拖延反复，耐心等待、补齐条件为上。','速喜：时机有利，宜快速行动，好消息将至。','赤口：谨言慎行，防口舌是非，避锋芒。','小吉：和合有成，有贵人相助，温和推进。','空亡：条件未熟，宜暂停静观，不宜强求。'];
+function detectCat(q){
+  for(const c of CATS){if(c.re.test(q))return c}
+  return {key:'综合',map:DEFAULT_MAP};
+}
 
 /* ===== 农历换算（公历 1900–2100）===== */
 const lunarInfo=[
@@ -275,7 +308,6 @@ function solarToLunar(y,m,d){
 const SHICHEN=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
 function hourToShichen(h){return Math.floor((h+1)/2)%12}
 
-/* ===== 输入初始化 ===== */
 const $=id=>document.getElementById(id);
 (function initDate(){const t=new Date(),p=n=>String(n).padStart(2,'0');$('sdate').value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())})();
 function updateLunarHint(){
@@ -301,53 +333,61 @@ document.querySelectorAll('.toggle button').forEach(b=>{
   };
 });
 
-/* ===== 掐指动画（真实照片六宫定位，百分比坐标）===== */
+/* ===== 掐指动画：精确指关节坐标 + 真实拇指点按 ===== */
 /* 大安=食指根 留连=食指尖 速喜=中指尖 赤口=无名指尖 小吉=无名指根 空亡=中指根 */
 const DOT_POS=[
-  [45,45],  // 大安 食指根
-  [34,13],  // 留连 食指尖
-  [55,9],   // 速喜 中指尖
-  [71,16],  // 赤口 无名指尖
-  [73,45],  // 小吉 无名指根
-  [59,44]   // 空亡 中指根
+  [35,47],  // 大安 食指根
+  [35,19],  // 留连 食指尖
+  [50,15],  // 速喜 中指尖
+  [63,21],  // 赤口 无名指尖
+  [63,47],  // 小吉 无名指根
+  [50,47]   // 空亡 中指根
 ];
-const light=$('countLight'),stepLabel=$('stepLabel');
-// 布置六个宫位点
+const THUMB_ROT=[-32,-28,-8,12,26,8]; // 拇指点各宫时的倾斜角
+const thumbImg=$('thumbImg'),stepLabel=$('stepLabel');
 for(let i=0;i<6;i++){$('d'+i).style.left=DOT_POS[i][0]+'%';$('d'+i).style.top=DOT_POS[i][1]+'%'}
+// 拇指初始位置：掌根左侧
+function moveThumb(idx,press){
+  const [x,y]=DOT_POS[idx];
+  thumbImg.style.left=x+'%';
+  thumbImg.style.top=(y+3)+'%';
+  thumbImg.style.transform=`translate(-50%,-72%) rotate(${THUMB_ROT[idx]}deg)`;
+  if(press){thumbImg.classList.remove('press');void thumbImg.offsetWidth;thumbImg.classList.add('press')}
+}
 function clearDots(){for(let i=0;i<6;i++)$('d'+i).classList.remove('active')}
 function pressGong(idx,label){
-  clearDots();
-  $('d'+idx).classList.add('active');
-  const [x,y]=DOT_POS[idx];
-  light.style.left=x+'%';light.style.top=y+'%';
-  light.classList.remove('press');void light.offsetWidth;light.classList.add('press');
+  clearDots();$('d'+idx).classList.add('active');
+  moveThumb(idx,true);
   stepLabel.textContent=label+' → '+GONG[idx].name;
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-
 function calc(m,d,h){return((m+d+h-3)%6+6)%6}
 
+let currentIdx=0,currentCat=null,currentQ='';
 $('calcBtn').onclick=async()=>{
   let m,d,h;
   if(src===0){const r=updateLunarHint();if(!r){alert('请选择有效的阳历日期');return}m=r.m;d=r.d;h=r.h}
   else{m=+$('n1').value||1;d=+$('n2').value||1;h=+$('n3').value||1}
   const q=(src===0?$('question'):$('question2')).value.trim()||'所问之事';
   const idx=calc(m,d,h);
+  currentIdx=idx;currentCat=detectCat(q);currentQ=q;
   const btn=$('calcBtn');btn.disabled=true;btn.textContent='道长掐指中…';
   $('result').classList.remove('on');
-  clearDots();light.classList.remove('on');
-  light.style.left=DOT_POS[0][0]+'%';light.style.top=DOT_POS[0][1]+'%';
-  await sleep(400);light.classList.add('on');
-  for(let i=0;i<m;i++){pressGong(i%6,'数月 '+(i+1));await sleep(460)}
-  await sleep(650);
-  for(let i=0;i<d;i++){pressGong((m-1+i)%6,'数日 '+(i+1));await sleep(340)}
-  await sleep(650);
-  for(let i=0;i<h;i++){pressGong((m+d-2+i)%6,'数时 '+(i+1));await sleep(440)}
-  await sleep(750);
+  $('fullContent').classList.remove('on');
+  $('lock').style.display='block';
   clearDots();
-  const [lx,ly]=DOT_POS[idx];light.style.left=lx+'%';light.style.top=ly+'%';
-  light.classList.remove('press');void light.offsetWidth;light.classList.add('press');
-  $('d'+idx).classList.add('active');
+  // 拇指归位
+  thumbImg.style.left='20%';thumbImg.style.top='62%';
+  thumbImg.style.transform='translate(-50%,-72%) rotate(-40deg)';
+  await sleep(500);
+  for(let i=0;i<m;i++){pressGong(i%6,'数月 '+(i+1));await sleep(480)}
+  await sleep(650);
+  for(let i=0;i<d;i++){pressGong((m-1+i)%6,'数日 '+(i+1));await sleep(360)}
+  await sleep(650);
+  for(let i=0;i<h;i++){pressGong((m+d-2+i)%6,'数时 '+(i+1));await sleep(460)}
+  await sleep(750);
+  clearDots();$('d'+idx).classList.add('active');
+  moveThumb(idx,true);
   stepLabel.textContent='✦ 落宫 · '+GONG[idx].name+' ✦';
   btn.disabled=false;btn.textContent='请道长再算一卦';
 
@@ -355,16 +395,24 @@ $('calcBtn').onclick=async()=>{
   $('gongName').textContent=g.name;
   const badge=$('gongBadge');badge.textContent=g.ji?'吉卦 · 顺势可为':'非吉 · 宜慎行';
   badge.className='gong-badge '+(g.ji?'badge-ji':'badge-xiong');
+  $('gist').innerHTML=g.gist;
+  // 完整内容（付费后可见）
   $('verse').textContent=g.verse;
+  $('analysis').textContent='关于你问的「'+q+'」（'+currentCat.key+'类）：'+currentCat.map[idx];
   $('mean').textContent=g.mean;
-  $('dao').innerHTML=g.dao+'<br><br><span style="color:#9a8463">五行'+g.wx+' · 方位'+g.pos+' · 临'+g.god+' · 应数'+g.num+' · 所问：'+q+'</span>';
+  $('dao').innerHTML=g.dao+'<br><br><span style="color:#9a8463">五行'+g.wx+' · 方位'+g.pos+' · 临'+g.god+' · 应数'+g.num+' · 起课时间：'+q+'</span>';
   $('advice').textContent=g.advice;
   $('encourage').textContent=g.encourage;
   $('result').classList.add('on');
   $('result').scrollIntoView({behavior:'smooth',block:'start'});
 };
 
-$('payBtn').onclick=()=>{alert('演示版：支付接口待接入。正式版将在此处唤起 ¥3 支付，解锁完整卦解。')};
+$('payBtn').onclick=()=>{
+  // 演示版：模拟支付成功后解锁
+  $('fullContent').classList.add('on');
+  $('lock').style.display='none';
+  $('fullContent').scrollIntoView({behavior:'smooth',block:'start'});
+};
 </script>
 </body>
 </html>
