@@ -491,7 +491,11 @@ $('calcBtn').onclick=async()=>{
   $('result').classList.add('on');
   $('result').scrollIntoView({behavior:'smooth',block:'start'});
 };
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{reg.update();setInterval(()=>reg.update(),60000)}).catch(()=>{}));
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='NEW_VERSION'&&!reloaded){reloaded=true;setTimeout(()=>location.reload(),600)}});
+}
 </script>
 </body>
 </html>

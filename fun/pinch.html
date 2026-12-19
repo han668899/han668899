@@ -373,7 +373,11 @@ document.querySelectorAll('.mode').forEach(btn=>{
 function applyName(){name=$('nameInput').value.trim()||'小人';$('vname').textContent=name;saveStats();sfx('coin')}
 $('setName').onclick=applyName;
 $('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')applyName()});
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{reg.update();setInterval(()=>reg.update(),60000)}).catch(()=>{}));
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='NEW_VERSION'&&!reloaded){reloaded=true;setTimeout(()=>location.reload(),600)}});
+}
 </script>
 </body>
 </html>

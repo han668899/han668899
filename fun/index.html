@@ -174,9 +174,16 @@ if(isStandalone){
 if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){
   document.getElementById('installBox').style.display='none';
 }
-/* 注册 Service Worker */
+/* 注册 Service Worker + 新版本自动刷新 */
 if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{
+    reg.update();
+    setInterval(()=>reg.update(),60000); // 每分钟检查一次更新
+  }).catch(()=>{}));
+  let reloaded=false;
+  navigator.serviceWorker.addEventListener('message',e=>{
+    if(e.data&&e.data.type==='NEW_VERSION'&&!reloaded){reloaded=true;toast('已更新到新版本，正在刷新…');setTimeout(()=>location.reload(),800)}
+  });
 }
 </script>
 </body>
