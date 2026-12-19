@@ -130,70 +130,78 @@
   .wx-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
   .wx-chip{font-size:11px;background:#faf5e8;border:1px solid var(--line);border-radius:16px;padding:3px 9px;color:var(--ink2)}
   .foot-note{text-align:center;font-size:10px;color:#b3a894;line-height:1.7;margin-top:16px}
+  .lang-btn{
+    position:fixed;top:14px;right:14px;z-index:20;background:rgba(255,253,248,.92);
+    border:1px solid var(--gold2);color:var(--gold);border-radius:20px;
+    padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+    box-shadow:0 4px 14px rgba(120,95,55,.18)
+  }
+  .lang-btn:active{transform:scale(.95)}
 </style>
 </head>
 <body>
+<button class="lang-btn" data-lang-toggle>EN</button>
 <header>
-  <h1>道门掐指 · 吉凶断</h1>
-  <p>诸葛马前课 · 李淳风六壬时课 · 正统道门测算之术</p>
+  <h1 data-i18n="lr.title">道门掐指 · 吉凶断</h1>
+  <p data-i18n="lr.sub">诸葛马前课 · 李淳风六壬时课 · 正统道门测算之术</p>
 </header>
 
 <div class="box">
   <div class="card cred-card">
-    <div class="cred-title">◆ 源流正统 · 有据可考</div>
-    <p class="cred-text">
+    <div class="cred-title" data-i18n="lr.cred.t">◆ 源流正统 · 有据可考</div>
+    <p class="cred-text" data-i18n="lr.cred.p1" data-i18n-html="1">
       <b>小六壬</b>，又称「诸葛马前课」「李淳风六壬时课」，相传出自汉丞相诸葛亮，为行军途中掐指速断之术；唐李淳风整理成文，明代《玉匣记》收录，是<b>道门正统占法</b>之一，与「大六壬」同源，属六壬体系中最简实用的分支。
     </p>
-    <p class="cred-text">
+    <p class="cred-text" data-i18n="lr.cred.p2" data-i18n-html="1">
       其术以农历月、日、时三数落宫，合<b>天、地、人三才</b>，参<b>五行生克</b>，断一事之成败、吉凶、迟速。六宫——大安、留连、速喜、赤口、小吉、空亡，环环相扣，自有章法，非江湖旁门可比。
     </p>
-    <div class="cred-seal">道法自然 · 心诚则灵</div>
+    <div class="cred-seal" data-i18n="lr.cred.seal">道法自然 · 心诚则灵</div>
   </div>
 </div>
 
 <div class="box">
   <div class="card">
     <div class="toggle">
-      <button class="on" data-src="0">按时间起课</button>
-      <button data-src="1">随心报数</button>
+      <button class="on" data-src="0" data-i18n="lr.mode.time">按时间起课</button>
+      <button data-src="1" data-i18n="lr.mode.num">随心报数</button>
     </div>
 
     <div id="timeMode">
-      <div class="field"><label>所问之事（写得越具体，解读越准）</label><input id="question" placeholder="如：这个月去谈合作能成吗？" value="这个月去谈合作能顺利吗"></div>
+      <div class="field"><label data-i18n="lr.q.label">所问之事（写得越具体，解读越准）</label><input id="question" data-i18n-ph="lr.q.ph1" data-i18n-val="lr.q.val1" placeholder="如：这个月去谈合作能成吗？" value="这个月去谈合作能顺利吗"></div>
       <div class="row">
-        <div class="field"><label>阳历日期</label><input id="sdate" type="date"></div>
-        <div class="field"><label>时辰（几点）</label><input id="stime" type="time"></div>
+        <div class="field"><label data-i18n="lr.date">阳历日期</label><input id="sdate" type="date"></div>
+        <div class="field"><label data-i18n="lr.time">时辰（几点）</label><input id="stime" type="time"></div>
       </div>
-      <div class="lunar-hint" id="lunarHint">选择日期后，系统自动换算为农历与对应时辰</div>
+      <div class="lunar-hint" id="lunarHint" data-i18n="lr.lunar">选择日期后，系统自动换算为农历与对应时辰</div>
     </div>
 
     <div id="numMode" style="display:none">
-      <div class="field"><label>所问之事（写得越具体，解读越准）</label><input id="question2" placeholder="如：这事能不能成？" value="这次面试能通过吗"></div>
-      <p style="font-size:11px;color:var(--sub);line-height:1.7;margin:0 0 10px">随心默想三数（月1–12、日1–30、时1–12），如报 4、12、9</p>
+      <div class="field"><label data-i18n="lr.q.label">所问之事（写得越具体，解读越准）</label><input id="question2" data-i18n-ph="lr.q.ph2" data-i18n-val="lr.q.val2" placeholder="如：这事能不能成？" value="这次面试能通过吗"></div>
+      <p style="font-size:11px;color:var(--sub);line-height:1.7;margin:0 0 10px" data-i18n="lr.numhint">随心默想三数（月1–12、日1–30、时1–12），如报 4、12、9</p>
       <div class="row">
-        <div class="field"><input id="n1" type="number" min="1" max="12" value="4" placeholder="月"></div>
-        <div class="field"><input id="n2" type="number" min="1" max="30" value="12" placeholder="日"></div>
-        <div class="field"><input id="n3" type="number" min="1" max="12" value="9" placeholder="时"></div>
+        <div class="field"><input id="n1" type="number" min="1" max="12" value="4" data-i18n-ph="lr.num.ph.m" placeholder="月"></div>
+        <div class="field"><input id="n2" type="number" min="1" max="30" value="12" data-i18n-ph="lr.num.ph.d" placeholder="日"></div>
+        <div class="field"><input id="n3" type="number" min="1" max="12" value="9" data-i18n-ph="lr.num.ph.h" placeholder="时"></div>
       </div>
     </div>
 
-    <button class="calc-btn" id="calcBtn">起课 · 掐指断吉凶</button>
+    <button class="calc-btn" id="calcBtn" data-i18n="lr.calc">起课 · 掐指断吉凶</button>
   </div>
 
   <div class="card">
     <div class="hand-stage">
       <div class="hand" id="hand">
         <!-- 静态细腻手掌底图 + 六宫圆点 + 发光光标 -->
-        <img src="assets/f_rest.jpg" alt="左手掌六宫图">
-        <div class="gong-dot" id="d0"><div class="gong-ring"><span>大安</span></div></div>
-        <div class="gong-dot" id="d1"><div class="gong-ring"><span>留连</span></div></div>
-        <div class="gong-dot" id="d2"><div class="gong-ring"><span>速喜</span></div></div>
-        <div class="gong-dot" id="d3"><div class="gong-ring"><span>赤口</span></div></div>
-        <div class="gong-dot" id="d4"><div class="gong-ring"><span>小吉</span></div></div>
-        <div class="gong-dot" id="d5"><div class="gong-ring"><span>空亡</span></div></div>
+        <img src="assets/f_rest.jpg" alt="Left palm with six palaces" data-i18n-alt="lr.alt.hand">
+        <div class="gong-dot" id="d0"><div class="gong-ring"><span data-i18n="lr.dot0">大安</span></div></div>
+        <div class="gong-dot" id="d1"><div class="gong-ring"><span data-i18n="lr.dot1">留连</span></div></div>
+        <div class="gong-dot" id="d2"><div class="gong-ring"><span data-i18n="lr.dot2">速喜</span></div></div>
+        <div class="gong-dot" id="d3"><div class="gong-ring"><span data-i18n="lr.dot3">赤口</span></div></div>
+        <div class="gong-dot" id="d4"><div class="gong-ring"><span data-i18n="lr.dot4">小吉</span></div></div>
+        <div class="gong-dot" id="d5"><div class="gong-ring"><span data-i18n="lr.dot5">空亡</span></div></div>
         <div class="cursor" id="cursor"></div>
       </div>
-      <div class="step-label" id="stepLabel">静候起课</div>
+      <div class="step-label" id="stepLabel" data-i18n="lr.step.rest">静候起课</div>
     </div>
   </div>
 
@@ -206,9 +214,9 @@
 
     <!-- 三宫（天地人） -->
     <div class="three-gong">
-      <div class="tg"><div class="tg-r">月宫 · 起因</div><div class="tg-n" id="tgMonth">—</div><div class="tg-d" id="tgMonthD"></div></div>
-      <div class="tg"><div class="tg-r">日宫 · 过程</div><div class="tg-n" id="tgDay">—</div><div class="tg-d" id="tgDayD"></div></div>
-      <div class="tg main"><div class="tg-r">时宫 · 结果</div><div class="tg-n" id="tgHour">—</div><div class="tg-d">主断</div></div>
+      <div class="tg"><div class="tg-r" data-i18n="lr.three.m">月宫 · 起因</div><div class="tg-n" id="tgMonth">—</div><div class="tg-d" id="tgMonthD"></div></div>
+      <div class="tg"><div class="tg-r" data-i18n="lr.three.d">日宫 · 过程</div><div class="tg-n" id="tgDay">—</div><div class="tg-d" id="tgDayD"></div></div>
+      <div class="tg main"><div class="tg-r" data-i18n="lr.three.h">时宫 · 结果</div><div class="tg-n" id="tgHour">—</div><div class="tg-d" data-i18n="lr.three.main">主断</div></div>
     </div>
     <div class="combo" id="combo"></div>
 
@@ -216,24 +224,26 @@
 
     <div class="wx-row" id="wxRow"></div>
 
-    <div class="sec-title">◆ 就你所问 · 具体分析</div>
+    <div class="sec-title" data-i18n="lr.sec.analysis">◆ 就你所问 · 具体分析</div>
     <p class="sec-text" id="analysis"></p>
-    <div class="sec-title">◆ 卦象解读</div>
+    <div class="sec-title" data-i18n="lr.sec.mean">◆ 卦象解读</div>
     <p class="sec-text" id="mean"></p>
-    <div class="sec-title">◆ 应期与方位</div>
+    <div class="sec-title" data-i18n="lr.sec.ying">◆ 应期与方位</div>
     <p class="sec-text" id="yingqi"></p>
-    <div class="sec-title">◆ 道家建议</div>
+    <div class="sec-title" data-i18n="lr.sec.dao">◆ 道家建议</div>
     <div class="dao" id="dao"></div>
-    <div class="sec-title">◆ 实用建议</div>
+    <div class="sec-title" data-i18n="lr.sec.advice">◆ 实用建议</div>
     <p class="sec-text" id="advice"></p>
     <div class="encourage" id="encourage"></div>
   </div>
 
-  <div class="foot-note">
+  <div class="foot-note" data-i18n="lr.foot" data-i18n-html="1">
     小六壬为传统民俗文化，结果仅供娱乐与文化体验<br>请勿作为医疗、法律、财务等重大决策依据 · 心宽则路广
   </div>
 </div>
 
+<script src="i18n.js"></script>
+<script src="liuren-en.js"></script>
 <script>
 /* ==================== 六宫数据（据《玉匣记·李淳风六壬时课》） ==================== */
 const GONG=[
@@ -372,19 +382,32 @@ function solarToLunar(y,m,d){
 function hourToShichen(h){return Math.floor((h+1)/2)%12}
 
 const $=id=>document.getElementById(id);
+/* ===== 语言感知：根据当前语言取中文/英文数据集 ===== */
+const T=k=>window.I18N?I18N.t(k):k;
+const EN=()=>window.I18N&&window.LIUREN_EN&&I18N.lang==='en';
+const gong=()=>EN()?LIUREN_EN.GONG:GONG;
+const shichen=()=>EN()?LIUREN_EN.SHICHEN:SHICHEN;
+const catOf=q=>EN()?LIUREN_EN.detectCat(q):detectCat(q);
+const comboOf=(a,b,c)=>EN()?LIUREN_EN.comboJudgement(a,b,c):comboJudgement(a,b,c);
+const wxOf=(a,b,c)=>EN()?LIUREN_EN.wuxingChain(a,b,c):wuxingChain(a,b,c);
+const CNM_EN=['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th','11th','12th'];
 (function initDate(){
   const t=new Date(),p=n=>String(n).padStart(2,'0');
   $('sdate').value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());
   $('stime').value=p(t.getHours())+':'+p(t.getMinutes());
 })();
 function updateLunarHint(){
-  const v=$('sdate').value;if(!v){$('lunarHint').textContent='请选择阳历日期';return null}
+  const v=$('sdate').value;if(!v){$('lunarHint').textContent=T('lr.lunar.none');return null}
   const [y,m,d]=v.split('-').map(Number);
-  const l=solarToLunar(y,m,d);if(!l){$('lunarHint').textContent='日期超出换算范围（1900–2100）';return null}
+  const l=solarToLunar(y,m,d);if(!l){$('lunarHint').textContent=T('lr.lunar.range');return null}
   const [hh]=$('stime').value.split(':').map(Number);
   const sc=hourToShichen(hh||0);
-  $('lunarHint').innerHTML=`对应农历：<b>${l.year}年 ${l.isLeap?'闰':''}${CNM[l.month-1]}月 ${l.day}日</b> · <b>${SHICHEN[sc]}时</b>（系统已自动换算）`;
-  return {m:l.month,d:l.day,h:sc+1,gz:SHICHEN[sc]};
+  if(EN()){
+    $('lunarHint').innerHTML=`${T('lr.lunar.out')}<b>${l.year} ${l.isLeap?'Leap ':''}${CNM_EN[l.month-1]} month, day ${l.day}</b> · <b>${shichen()[sc]} hour</b>${T('lr.lunar.auto')}`;
+  }else{
+    $('lunarHint').innerHTML=`对应农历：<b>${l.year}年 ${l.isLeap?'闰':''}${CNM[l.month-1]}月 ${l.day}日</b> · <b>${SHICHEN[sc]}时</b>（系统已自动换算）`;
+  }
+  return {m:l.month,d:l.day,h:sc+1,gz:shichen()[sc]};
 }
 $('sdate').addEventListener('change',updateLunarHint);
 $('stime').addEventListener('change',updateLunarHint);
@@ -430,67 +453,84 @@ function pressGong(idx,label){
   clearDots();
   moveCursor(idx);
   $('d'+idx).classList.add('active');
-  $('stepLabel').textContent=label+' → '+GONG[idx].name;
+  $('stepLabel').textContent=label+' → '+gong()[idx].name;
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* 核心算法（《玉匣记》）：大安起正月，月上起日，日上起时，顺数，起点算1，用农历
    落宫 = (月 + 日 + 时辰序 - 3) mod 6；时辰序：子=1 丑=2 ... 亥=12 */
 function calc(m,d,h){return((m+d+h-3)%6+6)%6}
 
-$('calcBtn').onclick=async()=>{
-  let m,d,h,gz='';
-  if(src===0){const r=updateLunarHint();if(!r){alert('请选择有效的阳历日期');return}m=r.m;d=r.d;h=r.h;gz=r.gz}
-  else{m=+$('n1').value||1;d=+$('n2').value||1;h=+$('n3').value||1;gz=SHICHEN[(h-1)%12]}
-  const q=(src===0?$('question'):$('question2')).value.trim()||'所问之事';
-  const idx=calc(m,d,h);
-  const mi=(m-1)%6, di=(m+d-2)%6, hi=idx;
-  const cat=detectCat(q);
-  const btn=$('calcBtn');btn.disabled=true;btn.textContent='起课中 · 掐指推演…';
-  $('result').classList.remove('on');
-  restHand();
-  await sleep(600);
-  /* 掐指三遍：数月 → 数日 → 数时，拇指一格一格真实点过，慢速 */
-  for(let i=0;i<m;i++){pressGong(i%6,'数月 '+(i+1));await sleep(480)}
-  restHand();await sleep(700);
-  for(let i=0;i<d;i++){pressGong((m-1+i)%6,'数日 '+(i+1));await sleep(360)}
-  restHand();await sleep(700);
-  for(let i=0;i<h;i++){pressGong((m+d-2+i)%6,'数时 '+(i+1));await sleep(430)}
-  restHand();await sleep(800);
-  pressGong(idx,'落宫');
-  $('stepLabel').textContent='✦ 落宫 · '+GONG[idx].name+' ✦';
-  btn.disabled=false;btn.textContent='再起一课 · 另断吉凶';
-
-  const g=GONG[idx];
+let lastResult=null; /* 缓存最近一次结果，语言切换时重渲染 */
+function renderResult(m,d,h,gz,q){
+  const idx=calc(m,d,h), mi=(m-1)%6, di=(m+d-2)%6, hi=idx;
+  const GD=gong(), g=GD[idx], cat=catOf(q);
   $('gongName').textContent=g.name;
-  const badge=$('gongBadge');badge.textContent=g.ji?'吉卦 · 顺势可为':'非吉 · 宜慎行';
+  const badge=$('gongBadge');badge.textContent=g.ji?T('lr.result.good'):T('lr.result.bad');
   badge.className='gong-badge '+(g.ji?'badge-ji':'badge-xiong');
   $('gist').innerHTML='<b>'+g.name+' · '+g.brief+'</b>';
 
-  /* 三宫展示 */
-  $('tgMonth').textContent=GONG[mi].name;$('tgMonthD').textContent=GONG[mi].brief;
-  $('tgDay').textContent=GONG[di].name;$('tgDayD').textContent=GONG[di].brief;
-  $('tgHour').textContent=GONG[hi].name;
-  const combo=comboJudgement(mi,di,hi);
-  $('combo').textContent='三才合论：'+combo.txt;
+  $('tgMonth').textContent=GD[mi].name;$('tgMonthD').textContent=GD[mi].brief;
+  $('tgDay').textContent=GD[di].name;$('tgDayD').textContent=GD[di].brief;
+  $('tgHour').textContent=GD[hi].name;
+  const combo=comboOf(mi,di,hi);
+  $('combo').textContent=T('lr.combo')+combo.txt;
   $('combo').className='combo'+(combo.good?'':' bad');
 
   $('verse').textContent=g.verse;
+  const wxLabel=g.wxEn||g.wx;
   $('wxRow').innerHTML=
-    '<span class="wx-chip">五行 · '+g.wx+'</span>'+
-    '<span class="wx-chip">方位 · '+g.pos+'</span>'+
-    '<span class="wx-chip">六神 · '+g.god+'</span>'+
-    '<span class="wx-chip">地支 · '+g.zhi+'</span>'+
-    '<span class="wx-chip">应数 · '+g.num+'</span>'+
-    '<span class="wx-chip">时辰 · '+gz+'</span>';
-  $('analysis').textContent='就你问的「'+q+'」（'+cat.key+'类）：'+cat.map[idx];
-  $('mean').textContent=g.mean+' '+wuxingChain(mi,di,hi);
-  $('yingqi').textContent='应期：'+g.ying+'。方位取'+g.pos+'，消息或人应从该方向来（方位为辅助参考，不必拘泥字面）。起课农历：'+m+'月'+d+'日'+gz+'时。';
+    '<span class="wx-chip">'+T('lr.chip.wx')+' · '+wxLabel+'</span>'+
+    '<span class="wx-chip">'+T('lr.chip.pos')+' · '+g.pos+'</span>'+
+    '<span class="wx-chip">'+T('lr.chip.god')+' · '+g.god+'</span>'+
+    '<span class="wx-chip">'+T('lr.chip.zhi')+' · '+g.zhi+'</span>'+
+    '<span class="wx-chip">'+T('lr.chip.num')+' · '+g.num+'</span>'+
+    '<span class="wx-chip">'+T('lr.chip.gz')+' · '+gz+'</span>';
+  $('analysis').textContent=T('lr.q.prefix')+q+T('lr.q.mid')+cat.key+T('lr.q.suffix')+cat.map[idx];
+  $('mean').textContent=g.mean+' '+wxOf(mi,di,hi);
+  if(EN()){
+    $('yingqi').textContent=T('lr.ying.p1')+g.ying+T('lr.ying.p2')+g.pos+T('lr.ying.p3')+'month '+m+', day '+d+', '+gz+' hour.';
+  }else{
+    $('yingqi').textContent='应期：'+g.ying+'。方位取'+g.pos+'，消息或人应从该方向来（方位为辅助参考，不必拘泥字面）。起课农历：'+m+'月'+d+'日'+gz+'时。';
+  }
   $('dao').innerHTML=g.dao;
   $('advice').textContent=g.advice;
   $('encourage').textContent=g.encourage;
   $('result').classList.add('on');
+  lastResult={m,d,h,gz,q};
+}
+
+$('calcBtn').onclick=async()=>{
+  let m,d,h,gz='';
+  if(src===0){const r=updateLunarHint();if(!r){alert(T('lr.alert.date'));return}m=r.m;d=r.d;h=r.h;gz=r.gz}
+  else{m=+$('n1').value||1;d=+$('n2').value||1;h=+$('n3').value||1;gz=shichen()[(h-1)%12]}
+  const q=(src===0?$('question'):$('question2')).value.trim()||(EN()?'Your question':'所问之事');
+  const idx=calc(m,d,h);
+  const btn=$('calcBtn');btn.disabled=true;btn.textContent=T('lr.calc.ing');
+  $('result').classList.remove('on');
+  restHand();
+  await sleep(600);
+  /* 掐指三遍：数月 → 数日 → 数时，一格一格点过 */
+  const cm=EN()?'Month':T('lr.count.m'), cd=EN()?'Day':T('lr.count.d'), ch=EN()?'Hour':T('lr.count.h');
+  for(let i=0;i<m;i++){pressGong(i%6,cm+' '+(i+1));await sleep(480)}
+  restHand();await sleep(700);
+  for(let i=0;i<d;i++){pressGong((m-1+i)%6,cd+' '+(i+1));await sleep(360)}
+  restHand();await sleep(700);
+  for(let i=0;i<h;i++){pressGong((m+d-2+i)%6,ch+' '+(i+1));await sleep(430)}
+  restHand();await sleep(800);
+  pressGong(idx,T('lr.land'));
+  $('stepLabel').textContent='✦ '+T('lr.land')+' · '+gong()[idx].name+' ✦';
+  btn.disabled=false;btn.textContent=T('lr.calc.again');
+
+  renderResult(m,d,h,gz,q);
   $('result').scrollIntoView({behavior:'smooth',block:'start'});
 };
+/* 语言切换：重渲染结果 + 更新农历提示，结果区不动 */
+if(window.I18N)I18N.onChange(()=>{
+  updateLunarHint();
+  if(lastResult){renderResult(lastResult.m,lastResult.d,lastResult.h,lastResult.gz,lastResult.q)}
+  const btn=$('calcBtn');if(!btn.disabled)btn.textContent=T('lr.calc.again');
+  $('stepLabel').textContent=T('lr.step.rest');
+});
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{reg.update();setInterval(()=>reg.update(),60000)}).catch(()=>{}));
   let reloaded=false;

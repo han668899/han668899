@@ -1,11 +1,13 @@
 /* 小六壬·道系中登 — Service Worker 离线缓存
    策略：页面(HTML)网络优先，保证每次打开都是最新；资源缓存优先，离线可用 */
-const CACHE = 'daoxi-v2';
+const CACHE = 'daoxi-v3';
 const ASSETS = [
   './',
   './index.html',
   './liuren.html',
   './pinch.html',
+  './i18n.js',
+  './liuren-en.js',
   '../relax/index.html',
   './manifest.json',
   './icons/icon-192.png',

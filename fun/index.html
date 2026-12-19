@@ -32,9 +32,16 @@
   }
   .seal::before,.seal::after{content:'';position:absolute;inset:6px;border:1px solid var(--gold2);border-radius:50%}
   .seal b{font-family:"STKaiti","KaiTi",serif;font-size:42px;color:var(--gold);letter-spacing:0}
-  header h1{font-size:31px;margin:0;font-weight:700;letter-spacing:5px;color:var(--ink)}
+  header h1{font-size:31px;margin:0;font-weight:700;letter-spacing:3px;color:var(--ink)}
   header h1 em{font-style:normal;color:var(--gold)}
-  header p{font-size:14px;color:var(--sub);margin:12px 0 0;letter-spacing:2px}
+  header p{font-size:14px;color:var(--sub);margin:12px 0 0;letter-spacing:1px}
+  .lang-btn{
+    position:fixed;top:14px;right:14px;z-index:20;background:rgba(33,27,22,.9);
+    border:1px solid var(--gold2);color:var(--gold);border-radius:20px;
+    padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+    box-shadow:0 4px 14px rgba(0,0,0,.3)
+  }
+  .lang-btn:active{transform:scale(.95)}
 
   .install{
     max-width:520px;margin:16px auto 0;padding:0 16px;
@@ -78,43 +85,45 @@
 </style>
 </head>
 <body>
+<button class="lang-btn" data-lang-toggle>EN</button>
 <header>
-  <div class="seal"><b>壬</b></div>
-  <h1>小六壬 · <em>道系中登</em></h1>
-  <p>道门掐指断吉凶 · 踩小人出气 · 静心解压 · 全部免费</p>
+  <div class="seal"><b data-i18n="home.seal">壬</b></div>
+  <h1><span data-i18n="home.title1">小六壬 · </span><em data-i18n="home.title2">道系中登</em></h1>
+  <p data-i18n="home.sub">道门掐指断吉凶 · 踩小人出气 · 静心解压 · 全部免费</p>
 </header>
 
 <div class="install" id="installBox">
-  <button id="installBtn">📲 安装到手机桌面（像 App 一样用）</button>
-  <p class="hint" id="installHint">点上方按钮，或浏览器菜单里选「添加到主屏幕」</p>
-  <button class="copy-btn" id="copyBtn">🔗 复制地址，换浏览器打开</button>
+  <button id="installBtn" data-i18n="home.install.btn">📲 安装到手机桌面（像 App 一样用）</button>
+  <p class="hint" id="installHint" data-i18n="home.install.hint">点上方按钮，或浏览器菜单里选「添加到主屏幕」</p>
+  <button class="copy-btn" id="copyBtn" data-i18n="home.install.copy">🔗 复制地址，换浏览器打开</button>
 </div>
 
 <div class="grid">
   <a class="item" href="liuren.html">
     <div class="ico i2">☯️</div>
-    <div class="txt"><h2>道门掐指断吉凶 <span class="tag main-tag">正统</span></h2><p>诸葛马前课 · 李淳风六壬时课，掐指测算成败好坏</p></div>
+    <div class="txt"><h2><span data-i18n="home.liuren.t">道门掐指断吉凶</span> <span class="tag main-tag" data-i18n="home.liuren.tag">正统</span></h2><p data-i18n="home.liuren.d">诸葛马前课 · 李淳风六壬时课，掐指测算成败好坏</p></div>
     <div class="arrow">›</div>
   </a>
   <a class="item" href="pinch.html">
     <div class="ico i1">😤</div>
-    <div class="txt"><h2>踩小人 <span class="tag free">免费</span></h2><p>写下名字，针扎 / 砸地鼠 / 脚踩，功德金钱双丰收</p></div>
+    <div class="txt"><h2><span data-i18n="home.pinch.t">踩小人</span> <span class="tag free" data-i18n="home.pinch.tag">免费</span></h2><p data-i18n="home.pinch.d">写下名字，针扎 / 砸地鼠 / 脚踩，功德金钱双丰收</p></div>
     <div class="arrow">›</div>
   </a>
   <a class="item" href="../relax/index.html">
     <div class="ico i3">🫧</div>
-    <div class="txt"><h2>解压小站 <span class="tag free">免费</span></h2><p>泡泡纸、木鱼、呼吸引导、捏捏球，四款静心玩法</p></div>
+    <div class="txt"><h2><span data-i18n="home.relax.t">解压小站</span> <span class="tag free" data-i18n="home.pinch.tag">免费</span></h2><p data-i18n="home.relax.d">泡泡纸、木鱼、呼吸引导、捏捏球，四款静心玩法</p></div>
     <div class="arrow">›</div>
   </a>
 </div>
 
-<footer>
+<footer data-i18n="footer" data-i18n-html="1">
   小六壬为传统民俗文化，仅供娱乐与文化体验<br>
   解压为主 · 娱乐为辅 · 请勿作为重大决策依据 · 心宽则路广
 </footer>
 
 <div class="toast" id="toast"></div>
 
+<script src="i18n.js"></script>
 <script>
 /* ===== PWA 安装引导（按浏览器精确兜底） ===== */
 let deferredPrompt=null;
@@ -132,22 +141,24 @@ function toast(msg,ms=3200){const t=document.getElementById('toast');t.innerHTML
 
 /* 不支持安装的浏览器：给出对应打开方式 */
 function unsupportedTip(){
-  if(isWeixin)return '微信内置浏览器装不了。<br>点右上「···」→「在浏览器打开」，再装到桌面';
-  if(isQQ)return 'QQ 内置浏览器装不了。<br>点右上「···」→「用浏览器打开」，再装到桌面';
-  if(isEdge)return 'Edge 手机端没有「添加到桌面」。请用系统浏览器打开本页再安装（下方一键复制地址）';
-  if(isIOS)return '用 <b>Safari</b> 打开本页 → 底部「分享」→「添加到主屏幕」';
-  if(isHarmony)return '点浏览器菜单 →「添加到桌面」；若没有，请用华为浏览器打开';
-  return '点浏览器菜单 →「添加到主屏幕 / 安装应用」';
+  const T=window.I18N?I18N.t.bind(I18N):k=>k;
+  if(isWeixin)return T('home.tip.weixin');
+  if(isQQ)return T('home.tip.qq');
+  if(isEdge)return T('home.tip.edge');
+  if(isIOS)return T('home.tip.ios');
+  if(isHarmony)return T('home.tip.harmony');
+  return T('home.tip.default');
 }
 
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();deferredPrompt=e;
-  hint.innerHTML='安装后可从桌面直接打开，支持离线使用';
+  hint.innerHTML=window.I18N?I18N.t('home.install.ready'):'安装后可从桌面直接打开，支持离线使用';
 });
 btn.addEventListener('click',async()=>{
   if(deferredPrompt){
     deferredPrompt.prompt();const r=await deferredPrompt.userChoice;deferredPrompt=null;
-    toast(r.outcome==='accepted'?'安装成功，去桌面找它吧 ⚡':'已取消安装');
+    const T=window.I18N?I18N.t.bind(I18N):k=>k;
+    toast(r.outcome==='accepted'?T('home.installed'):T('home.cancelled'));
   }else{
     toast(unsupportedTip(),5000);
   }
@@ -155,14 +166,17 @@ btn.addEventListener('click',async()=>{
 /* 一键复制地址 */
 document.getElementById('copyBtn').addEventListener('click',async()=>{
   const url=location.href.split('#')[0];
-  try{await navigator.clipboard.writeText(url);toast('地址已复制，粘贴到系统浏览器打开即可')}
+  const T=window.I18N?I18N.t.bind(I18N):k=>k;
+  try{await navigator.clipboard.writeText(url);toast(T('home.copied'))}
   catch(e){
     const ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');toast('地址已复制，粘贴到系统浏览器打开即可')}catch(_){toast('请长按地址栏手动复制')}
+    try{document.execCommand('copy');toast(T('home.copied'))}catch(_){toast(T('home.copyFail'))}
     ta.remove();
   }
 });
-window.addEventListener('appinstalled',()=>toast('安装成功 ⚡'));
+window.addEventListener('appinstalled',()=>toast(window.I18N?I18N.t('home.installed'):'安装成功 ⚡'));
+/* 语言切换后刷新安装提示文案 */
+if(window.I18N)I18N.onChange(()=>{if(!isStandalone&&!deferredPrompt)hint.innerHTML=I18N.t('home.tip.'+(isWeixin?'weixin':isQQ?'qq':isEdge?'edge':isIOS?'ios':isHarmony?'harmony':'default'))});
 /* 独立运行环境 / 不支持提示的浏览器，隐藏安装区 */
 if(isStandalone){
   document.getElementById('installBox').style.display='none';
