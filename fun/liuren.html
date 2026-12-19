@@ -51,16 +51,28 @@
   }
   .calc-btn:disabled{opacity:.55}
 
-  /* 手 */
+  /* 手（真实照片 + 光点掐指） */
   .hand-stage{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0}
-  .hand{width:250px;height:280px;position:relative}
-  .hand svg{width:100%;height:100%;overflow:visible}
-  #thumb{transition:transform .42s cubic-bezier(.34,.8,.3,1)}
-  .gong-dot{transition:.3s}
-  .gong-dot.active .dot-bg{fill:var(--gold2);r:11}
-  .gong-dot.active .dot-txt{fill:#fff}
-  .gong-dot.active .dot-ring{opacity:1}
-  .dot-ring{opacity:0;transition:.3s}
+  .hand{width:250px;aspect-ratio:1728/2368;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(120,95,55,.16)}
+  .hand img{width:100%;height:100%;display:block;object-fit:cover}
+  .gong-dot{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+  .dot-ring{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);border:2px solid var(--gold2);border-radius:50%;opacity:0;transition:.3s}
+  .dot-bg{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,253,248,.88);border:1px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--gold);font-weight:700;transition:.3s}
+  .gong-dot.active .dot-ring{opacity:1;animation:pulse .9s ease-out infinite}
+  @keyframes pulse{0%{transform:translate(-50%,-50%) scale(.8);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.7);opacity:0}}
+  .gong-dot.active .dot-bg{background:var(--gold2);color:#fff;border-color:#fff;box-shadow:0 2px 10px rgba(184,135,59,.6);transform:translate(-50%,-50%) scale(1.15)}
+  /* 掐指光点 */
+  .count-light{
+    position:absolute;width:16px;height:16px;border-radius:50%;
+    background:radial-gradient(circle,#fff 0%,#ffd970 45%,rgba(255,190,60,0) 72%);
+    transform:translate(-50%,-50%);pointer-events:none;z-index:5;
+    box-shadow:0 0 16px 5px rgba(255,190,60,.7);
+    transition:left .42s cubic-bezier(.34,.8,.3,1),top .42s cubic-bezier(.34,.8,.3,1);
+    opacity:0;
+  }
+  .count-light.on{opacity:1}
+  .count-light.press{animation:pressFlash .42s ease}
+  @keyframes pressFlash{0%{transform:translate(-50%,-50%) scale(.6)}40%{transform:translate(-50%,-50%) scale(1.5)}100%{transform:translate(-50%,-50%) scale(1)}}
   .step-label{font-size:13px;color:var(--gold);height:20px;text-align:center;letter-spacing:1px;font-weight:600}
 
   /* 结果 */
@@ -135,62 +147,14 @@
   <div class="card">
     <div class="hand-stage">
       <div class="hand" id="hand">
-        <svg viewBox="0 0 250 280" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f7ddbd"/><stop offset="1" stop-color="#e4bd94"/>
-            </linearGradient>
-            <linearGradient id="skin2" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#f2d3ad"/><stop offset="1" stop-color="#d9ac80"/>
-            </linearGradient>
-            <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#8a6a3f" flood-opacity=".3"/>
-            </filter>
-          </defs>
-
-          <!-- 手掌 + 四指（完整左手，掌心朝前） -->
-          <g filter="url(#sh)">
-            <!-- 手掌 -->
-            <path d="M62 250 Q50 215 55 178 Q58 158 74 156 L182 156 Q198 158 200 180 Q204 220 190 252 Z" fill="url(#skin)" stroke="#d3a97e" stroke-width="1.5"/>
-            <!-- 掌纹 -->
-            <path d="M92 205 Q125 188 170 202 M100 220 Q130 208 160 220" fill="none" stroke="#d9b08a" stroke-width="1.3" opacity=".7"/>
-
-            <!-- 食指 -->
-            <path d="M74 160 Q70 120 74 74 Q76 58 88 58 Q100 58 102 76 L106 160 Z" fill="url(#skin2)" stroke="#d3a97e" stroke-width="1.5"/>
-            <!-- 中指 -->
-            <path d="M106 160 L108 60 Q110 44 123 44 Q136 44 138 60 L140 160 Z" fill="url(#skin)" stroke="#d3a97e" stroke-width="1.5"/>
-            <!-- 无名指 -->
-            <path d="M140 160 L142 66 Q144 50 156 50 Q169 50 170 66 L174 160 Z" fill="url(#skin2)" stroke="#d3a97e" stroke-width="1.5"/>
-            <!-- 小指 -->
-            <path d="M174 160 L176 92 Q178 78 189 78 Q199 78 200 92 L198 162 Z" fill="url(#skin)" stroke="#d3a97e" stroke-width="1.5"/>
-
-            <!-- 指甲 -->
-            <path d="M78 70 Q82 62 90 63 Q97 64 98 72 Z" fill="#f6e2cf" stroke="#e0bfa2" stroke-width=".8"/>
-            <path d="M112 57 Q116 48 124 48 Q132 48 134 57 Z" fill="#f6e2cf" stroke="#e0bfa2" stroke-width=".8"/>
-            <path d="M146 63 Q150 55 157 55 Q165 55 166 63 Z" fill="#f6e2cf" stroke="#e0bfa2" stroke-width=".8"/>
-            <path d="M180 88 Q183 82 189 82 Q195 82 197 88 Z" fill="#f6e2cf" stroke="#e0bfa2" stroke-width=".8"/>
-
-            <!-- 关节横纹 -->
-            <path d="M75 100 L101 100 M74 128 L103 128 M109 92 L137 92 M109 122 L138 122 M143 98 L171 98 M144 126 L172 126" stroke="#d9ac80" stroke-width="1" opacity=".55"/>
-          </g>
-
-          <!-- 六宫掐点（拇指指腹按此处） -->
-          <g id="dots">
-            <g class="gong-dot" id="d0"><circle class="dot-ring" cx="90" cy="150" r="15" fill="none" stroke="#d9a94f" stroke-width="2"/><circle class="dot-bg" cx="90" cy="150" r="9" fill="#e6dcc9"/><text class="dot-txt" x="90" y="153" font-size="9" text-anchor="middle" fill="#8d8272">安</text></g>
-            <g class="gong-dot" id="d1"><circle class="dot-ring" cx="88" cy="72" r="15" fill="none" stroke="#d9a94f" stroke-width="2"/><circle class="dot-bg" cx="88" cy="72" r="9" fill="#e6dcc9"/><text class="dot-txt" x="88" y="75" font-size="9" text-anchor="middle" fill="#8d8272">连</text></g>
-            <g class="gong-dot" id="d2"><circle class="dot-ring" cx="123" cy="58" r="15" fill="none" stroke="#d9a94f" stroke-width="2"/><circle class="dot-bg" cx="123" cy="58" r="9" fill="#e6dcc9"/><text class="dot-txt" x="123" y="61" font-size="9" text-anchor="middle" fill="#8d8272">喜</text></g>
-            <g class="gong-dot" id="d3"><circle class="dot-ring" cx="157" cy="66" r="15" fill="none" stroke="#d9a94f" stroke-width="2"/><circle class="dot-bg" cx="157" cy="66" r="9" fill="#e6dcc9"/><text class="dot-txt" x="157" y="69" font-size="9" text-anchor="middle" fill="#8d8272">口</text></g>
-            <g class="gong-dot" id="d4"><circle class="dot-ring" cx="157" cy="150" r="15" fill="none" stroke="#d9a94f" stroke-width="2"/><circle class="dot-bg" cx="157" cy="150" r="9" fill="#e6dcc9"/><text class="dot-txt" x="157" y="153" font-size="9" text-anchor="middle" fill="#8d8272">吉</text></g>
-            <g class="gong-dot" id="d5"><circle class="dot-ring" cx="123" cy="150" r="15" fill="none" stroke="#d9a94f" stroke-width="2"/><circle class="dot-bg" cx="123" cy="150" r="9" fill="#e6dcc9"/><text class="dot-txt" x="123" y="153" font-size="9" text-anchor="middle" fill="#8d8272">亡</text></g>
-          </g>
-
-          <!-- 可动拇指（指尖在原点，通过 translate 移到掐点） -->
-          <g id="thumb" transform="translate(90,150)" filter="url(#sh)">
-            <path d="M0 0 Q-12 -2 -18 8 Q-26 22 -20 40 Q-14 58 6 74 L40 104 L58 84 L26 54 Q10 40 8 22 Q7 8 0 0 Z" fill="url(#skin)" stroke="#d3a97e" stroke-width="1.5"/>
-            <ellipse cx="-6" cy="6" rx="6" ry="8" fill="#f6e2cf" stroke="#e0bfa2" stroke-width=".8" transform="rotate(-25 -6 6)"/>
-            <circle cx="0" cy="0" r="4.5" fill="#f0c9a0" opacity=".95"/>
-          </g>
-        </svg>
+        <img src="assets/female_hand_left.png" alt="左手掌">
+        <div class="gong-dot" id="d0"><div class="dot-ring"></div><div class="dot-bg">安</div></div>
+        <div class="gong-dot" id="d1"><div class="dot-ring"></div><div class="dot-bg">连</div></div>
+        <div class="gong-dot" id="d2"><div class="dot-ring"></div><div class="dot-bg">喜</div></div>
+        <div class="gong-dot" id="d3"><div class="dot-ring"></div><div class="dot-bg">口</div></div>
+        <div class="gong-dot" id="d4"><div class="dot-ring"></div><div class="dot-bg">吉</div></div>
+        <div class="gong-dot" id="d5"><div class="dot-ring"></div><div class="dot-bg">亡</div></div>
+        <div class="count-light" id="countLight"></div>
       </div>
       <div class="step-label" id="stepLabel">静候起课</div>
     </div>
@@ -309,14 +273,11 @@ function solarToLunar(y,m,d){
   return{year:year,month:i,day:offset+1,isLeap:isLeap};
 }
 const SHICHEN=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
-function hourToShichen(h){return Math.floor((h+1)/2)%12} // 0=子 .. 11=亥
+function hourToShichen(h){return Math.floor((h+1)/2)%12}
 
 /* ===== 输入初始化 ===== */
 const $=id=>document.getElementById(id);
-(function initDate(){
-  const t=new Date(),p=n=>String(n).padStart(2,'0');
-  $('sdate').value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());
-})();
+(function initDate(){const t=new Date(),p=n=>String(n).padStart(2,'0');$('sdate').value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())})();
 function updateLunarHint(){
   const v=$('sdate').value;if(!v){$('lunarHint').textContent='请选择阳历日期';return null}
   const [y,m,d]=v.split('-').map(Number);
@@ -330,7 +291,6 @@ $('sdate').addEventListener('change',updateLunarHint);
 $('stime').addEventListener('change',updateLunarHint);
 updateLunarHint();
 
-/* 模式切换 */
 let src=0;
 document.querySelectorAll('.toggle button').forEach(b=>{
   b.onclick=()=>{
@@ -341,40 +301,43 @@ document.querySelectorAll('.toggle button').forEach(b=>{
   };
 });
 
-/* ===== 掐指动画 ===== */
-const DOT_POS=[[90,150],[88,72],[123,58],[157,66],[157,150],[123,150]]; // 对应六宫
-const thumb=$('thumb'),stepLabel=$('stepLabel');
+/* ===== 掐指动画（真实照片六宫定位，百分比坐标）===== */
+/* 大安=食指根 留连=食指尖 速喜=中指尖 赤口=无名指尖 小吉=无名指根 空亡=中指根 */
+const DOT_POS=[
+  [45,45],  // 大安 食指根
+  [34,13],  // 留连 食指尖
+  [55,9],   // 速喜 中指尖
+  [71,16],  // 赤口 无名指尖
+  [73,45],  // 小吉 无名指根
+  [59,44]   // 空亡 中指根
+];
+const light=$('countLight'),stepLabel=$('stepLabel');
+// 布置六个宫位点
+for(let i=0;i<6;i++){$('d'+i).style.left=DOT_POS[i][0]+'%';$('d'+i).style.top=DOT_POS[i][1]+'%'}
 function clearDots(){for(let i=0;i<6;i++)$('d'+i).classList.remove('active')}
 function pressGong(idx,label){
   clearDots();
   $('d'+idx).classList.add('active');
   const [x,y]=DOT_POS[idx];
-  thumb.setAttribute('transform',`translate(${x},${y})`);
+  light.style.left=x+'%';light.style.top=y+'%';
+  light.classList.remove('press');void light.offsetWidth;light.classList.add('press');
   stepLabel.textContent=label+' → '+GONG[idx].name;
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-/* ===== 起课计算 ===== */
 function calc(m,d,h){return((m+d+h-3)%6+6)%6}
 
 $('calcBtn').onclick=async()=>{
   let m,d,h;
-  if(src===0){
-    const r=updateLunarHint();
-    if(!r){alert('请选择有效的阳历日期');return}
-    m=r.m;d=r.d;h=r.h;
-  }else{
-    m=+$('n1').value||1;d=+$('n2').value||1;h=+$('n3').value||1;
-  }
+  if(src===0){const r=updateLunarHint();if(!r){alert('请选择有效的阳历日期');return}m=r.m;d=r.d;h=r.h}
+  else{m=+$('n1').value||1;d=+$('n2').value||1;h=+$('n3').value||1}
   const q=(src===0?$('question'):$('question2')).value.trim()||'所问之事';
   const idx=calc(m,d,h);
   const btn=$('calcBtn');btn.disabled=true;btn.textContent='道长掐指中…';
   $('result').classList.remove('on');
-  clearDots();
-
-  // 慢速逐步演示：数月 -> 数日 -> 数时 -> 落宫
-  const [sx,sy]=DOT_POS[0];thumb.setAttribute('transform',`translate(${sx},${sy})`);
-  await sleep(400);
+  clearDots();light.classList.remove('on');
+  light.style.left=DOT_POS[0][0]+'%';light.style.top=DOT_POS[0][1]+'%';
+  await sleep(400);light.classList.add('on');
   for(let i=0;i<m;i++){pressGong(i%6,'数月 '+(i+1));await sleep(460)}
   await sleep(650);
   for(let i=0;i<d;i++){pressGong((m-1+i)%6,'数日 '+(i+1));await sleep(340)}
@@ -382,8 +345,9 @@ $('calcBtn').onclick=async()=>{
   for(let i=0;i<h;i++){pressGong((m+d-2+i)%6,'数时 '+(i+1));await sleep(440)}
   await sleep(750);
   clearDots();
+  const [lx,ly]=DOT_POS[idx];light.style.left=lx+'%';light.style.top=ly+'%';
+  light.classList.remove('press');void light.offsetWidth;light.classList.add('press');
   $('d'+idx).classList.add('active');
-  const [lx,ly]=DOT_POS[idx];thumb.setAttribute('transform',`translate(${lx},${ly})`);
   stepLabel.textContent='✦ 落宫 · '+GONG[idx].name+' ✦';
   btn.disabled=false;btn.textContent='请道长再算一卦';
 
@@ -400,9 +364,7 @@ $('calcBtn').onclick=async()=>{
   $('result').scrollIntoView({behavior:'smooth',block:'start'});
 };
 
-$('payBtn').onclick=()=>{
-  alert('演示版：支付接口待接入。正式版将在此处唤起 ¥3 支付，解锁完整卦解。');
-};
+$('payBtn').onclick=()=>{alert('演示版：支付接口待接入。正式版将在此处唤起 ¥3 支付，解锁完整卦解。')};
 </script>
 </body>
 </html>
